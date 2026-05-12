@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<!-- PWA META -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gri'miam">
+<meta name="application-name" content="Le Gri'miam">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5C3A1E">
+<meta name="description" content="Votre carnet de recettes personnel">
+
+<!-- PWA MANIFEST -->
+<link rel="manifest" href="./manifest.json">
+
+<!-- APPLE TOUCH ICON (icône sur l'écran d'accueil iOS) -->
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<!-- SPLASH SCREEN iOS (fond marron au démarrage) -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>Le Gri'miam</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --cream: #FDF8F0; --warm-brown: #5C3A1E; --terra: #C4622D;
+  --terra-light: #F5E6DC; --terra-mid: #E8A882; --olive: #6B7A3C;
+  --olive-light: #E8EDD5; --text: #2C1A0E; --text-muted: #8C6E58;
+  --border: rgba(92,58,30,0.15); --card-bg: #FFFCF7; --nav-h: 72px;
+}
+html, body { height: 100%; overflow: hidden; background: #5C3A1E; font-family: 'DM Sans', sans-serif; color: var(--text); }
+#app { display: flex; flex-direction: column; height: 100vh; max-width: 430px; margin: 0 auto; position: relative; overflow: hidden; }
+
+/* SPLASHSCREEN interne */
+#splash {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--warm-brown);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  transition: opacity 0.5s ease;
+}
+#splash.hide { opacity: 0; pointer-events: none; }
+.splash-logo { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: #FDF8F0; }
+.splash-logo span { color: var(--terra-mid); }
+.splash-sub { font-size: 14px; color: rgba(253,248,240,0.5); }
+.splash-icon { font-size: 56px; margin-bottom: 8px; }
+
+/* BANNIÈRE INSTALL */
+#install-banner {
+  display: none;
+  background: var(--olive);
+  color: #FDF8F0;
+  padding: 12px 16px;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+#install-banner.show { display: flex; }
+#install-banner strong { font-weight: 500; }
+.install-btn {
+  margin-left: auto; background: rgba(255,255,255,0.2); border: none;
+  border-radius: 20px; padding: 6px 14px; color: #FDF8F0;
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; white-space: nowrap;
+}
+.install-close {
+  background: none; border: none; color: rgba(255,255,255,0.6);
+  font-size: 18px; cursor: pointer; padding: 0 2px; line-height: 1;
+}
+
+.header { background: var(--warm-brown); padding: 52px 20px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #FDF8F0; letter-spacing: -0.5px; }
+.logo span { color: var(--terra-mid); }
+.header-action { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.12); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.header-action svg { width: 18px; height: 18px; fill: none; stroke: #FDF8F0; stroke-width: 2; stroke-linecap: round; }
+
+.screens { flex: 1; overflow: hidden; position: relative; }
+.screen { position: absolute; inset: 0; overflow-y: auto; padding-bottom: calc(var(--nav-h) + 16px); transform: translateX(100%); transition: transform 0.32s cubic-bezier(.4,0,.2,1); background: var(--cream); }
+.screen.active { transform: translateX(0); }
+.screen.left { transform: translateX(-30%); }
+
+.nav { position: absolute; bottom: 0; left: 0; right: 0; height: var(--nav-h); background: var(--card-bg); border-top: 0.5px solid var(--border); display: flex; align-items: stretch; z-index: 10; padding-bottom: env(safe-area-inset-bottom); }
+.nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: none; background: none; cursor: pointer; padding: 8px 4px; }
+.nav-icon { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 13px; transition: all 0.2s; }
+.nav-label { font-size: 11px; color: var(--text-muted); font-weight: 400; transition: color 0.2s; }
+.nav-btn.active .nav-icon { background: var(--terra-light); }
+.nav-btn.active .nav-label { color: var(--terra); font-weight: 500; }
+.nav-btn svg { width: 18px; height: 18px; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s; }
+.nav-btn.active svg { stroke: var(--terra); }
+
+/* HOME */
+.hero { background: var(--warm-brown); padding: 20px 20px 36px; margin-bottom: -20px; }
+.hero-greeting { font-size: 12px; color: var(--terra-mid); margin-bottom: 6px; letter-spacing: 0.8px; text-transform: uppercase; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: 26px; color: #FDF8F0; line-height: 1.25; }
+.hero-sub { font-size: 13px; color: rgba(253,248,240,0.5); margin-top: 6px; }
+.stats-row { display: flex; gap: 10px; padding: 28px 16px 16px; }
+.stat-card { flex: 1; background: var(--card-bg); border-radius: 14px; border: 0.5px solid var(--border); padding: 14px 10px; text-align: center; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--terra); font-weight: 700; line-height: 1; }
+.stat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 17px; padding: 0 16px; margin-bottom: 12px; margin-top: 6px; }
+.section-title span { color: var(--terra); }
+.quick-actions { display: flex; gap: 10px; padding: 0 16px 20px; }
+.qa-btn { flex: 1; background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 14px; padding: 16px 8px; text-align: center; cursor: pointer; transition: all 0.15s; }
+.qa-btn:active { background: var(--terra-light); border-color: var(--terra-mid); transform: scale(0.97); }
+.qa-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+.qa-label { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
+.qa-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.recent-list { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+.recipe-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.15s; }
+.recipe-card:active { background: var(--terra-light); transform: scale(0.98); }
+.recipe-emoji { width: 50px; height: 50px; border-radius: 12px; background: var(--terra-light); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.recipe-info { flex: 1; min-width: 0; }
+.recipe-name { font-weight: 500; font-size: 15px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recipe-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+.recipe-tag { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 3px; }
+.recipe-tag svg { width: 11px; height: 11px; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
+.recipe-chevron svg { width: 16px; height: 16px; stroke: var(--border); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+.search-bar { margin: 20px 16px 0; position: relative; }
+.search-bar input { width: 100%; background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 12px; padding: 13px 16px 13px 44px; font-size: 15px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; }
+.search-bar input::placeholder { color: var(--text-muted); }
+.search-bar input:focus { border-color: var(--terra-mid); }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; }
+.filter-row { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-chip { border: 0.5px solid var(--border); border-radius: 20px; padding: 7px 14px; font-size: 12px; color: var(--text-muted); background: var(--card-bg); cursor: pointer; white-space: nowrap; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+.filter-chip.on { background: var(--terra-light); border-color: var(--terra-mid); color: var(--terra); font-weight: 500; }
+.list-section { padding: 0 16px; }
+.list-count { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.recipe-list { display: flex; flex-direction: column; gap: 8px; }
+
+.search-hero { background: var(--olive); padding: 22px 20px 32px; margin-bottom: -16px; }
+.search-hero-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #FDF8F0; margin-bottom: 4px; }
+.search-hero-sub { font-size: 13px; color: rgba(253,248,240,0.6); }
+.search-panel { background: var(--card-bg); border-radius: 20px 20px 0 0; padding: 24px 16px; min-height: 300px; }
+.form-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; display: block; }
+.tag-input-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.tag { background: var(--olive-light); border: 0.5px solid rgba(107,122,60,0.3); border-radius: 20px; padding: 7px 12px; font-size: 13px; color: var(--olive); display: flex; align-items: center; gap: 6px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.tag svg { width: 12px; height: 12px; stroke: var(--olive); fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.tag-placeholder { border: 0.5px dashed rgba(107,122,60,0.4); border-radius: 20px; padding: 7px 14px; font-size: 13px; color: var(--text-muted); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.time-slider-wrap { margin-bottom: 24px; }
+.time-display { font-size: 24px; font-family: 'Playfair Display', serif; color: var(--warm-brown); margin-bottom: 12px; }
+.time-display span { font-size: 14px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+input[type=range].grimiam { width: 100%; -webkit-appearance: none; height: 4px; border-radius: 4px; border: none; outline: none; background: linear-gradient(to right, var(--olive) 19%, rgba(92,58,30,0.15) 19%); }
+input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--olive); cursor: pointer; border: 3px solid white; box-shadow: 0 1px 6px rgba(107,122,60,0.4); }
+.search-submit { width: 100%; background: var(--olive); color: #FDF8F0; border: none; border-radius: 14px; padding: 17px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; transition: transform 0.15s; }
+.search-submit:active { transform: scale(0.98); }
+.search-submit svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+.add-header { padding: 20px 20px 28px; margin-bottom: -16px; }
+.add-header.mode-add { background: var(--terra); }
+.add-header.mode-edit { background: var(--warm-brown); }
+.add-header-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #FDF8F0; }
+.add-header-sub { font-size: 13px; color: rgba(253,248,240,0.6); margin-top: 4px; }
+.form-panel { background: var(--card-bg); border-radius: 20px 20px 0 0; padding: 24px 16px; }
+.form-group { margin-bottom: 20px; }
+.form-input { width: 100%; background: var(--cream); border: 0.5px solid var(--border); border-radius: 12px; padding: 13px 14px; font-size: 15px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
+.form-input:focus { border-color: var(--terra-mid); background: white; }
+.form-textarea { min-height: 100px; resize: vertical; }
+.form-row { display: flex; gap: 10px; }
+.form-row .form-group { flex: 1; }
+.emoji-pick { display: flex; gap: 8px; flex-wrap: wrap; }
+.emoji-opt { width: 46px; height: 46px; border-radius: 12px; background: var(--cream); border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; transition: all 0.15s; }
+.emoji-opt.sel { background: var(--terra-light); border-color: var(--terra-mid); transform: scale(1.1); }
+.save-btn { width: 100%; background: var(--terra); color: white; border: none; border-radius: 14px; padding: 17px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 8px; transition: transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.save-btn:active { transform: scale(0.98); }
+.save-btn svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+.detail-topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 16px 0; }
+.detail-back { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--terra); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; }
+.detail-back svg { width: 18px; height: 18px; stroke: var(--terra); fill: none; stroke-width: 2; stroke-linecap: round; }
+.detail-edit-btn { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--warm-brown); cursor: pointer; background: var(--terra-light); border: 0.5px solid var(--terra-mid); border-radius: 20px; padding: 6px 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+.detail-edit-btn svg { width: 14px; height: 14px; stroke: var(--warm-brown); fill: none; stroke-width: 2; stroke-linecap: round; }
+.detail-hero { padding: 16px 20px 0; }
+.detail-emoji-big { font-size: 56px; margin-bottom: 12px; display: block; }
+.detail-name { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--warm-brown); line-height: 1.2; margin-bottom: 14px; }
+.detail-meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.detail-badge { background: var(--terra-light); border: 0.5px solid var(--terra-mid); border-radius: 20px; padding: 6px 12px; font-size: 12px; color: var(--terra); display: flex; align-items: center; gap: 4px; }
+.detail-badge svg { width: 12px; height: 12px; stroke: var(--terra); fill: none; stroke-width: 2; stroke-linecap: round; }
+.portions-bar { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 16px; margin: 0 16px 20px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+.portions-label { font-size: 13px; color: var(--text-muted); }
+.portions-label strong { color: var(--text); font-size: 14px; display: block; margin-bottom: 2px; }
+.portions-ctrl { display: flex; align-items: center; gap: 12px; }
+.portions-btn { width: 34px; height: 34px; border-radius: 50%; border: 0.5px solid var(--border); background: var(--cream); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; color: var(--terra); transition: all 0.15s; }
+.portions-btn:active { background: var(--terra-light); }
+.portions-num { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--warm-brown); min-width: 24px; text-align: center; }
+.detail-section { padding: 0 16px 20px; }
+.detail-section-title { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--warm-brown); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0.5px solid var(--border); }
+.ingr-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+.ingr-item:last-child { border-bottom: none; }
+.ingr-left { display: flex; align-items: flex-start; gap: 10px; }
+.ingr-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); margin-top: 5px; flex-shrink: 0; }
+.ingr-name { font-size: 14px; color: var(--text); }
+.ingr-qty { font-size: 13px; color: var(--terra); font-weight: 500; white-space: nowrap; }
+.step-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 0.5px solid var(--border); cursor: pointer; }
+.step-item:last-child { border-bottom: none; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--terra); color: white; font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; transition: all 0.2s; }
+.step-num.done { background: var(--olive); }
+.step-text { font-size: 14px; line-height: 1.65; color: var(--text); flex: 1; transition: opacity 0.2s; }
+.step-text.done { opacity: 0.4; text-decoration: line-through; }
+.detail-actions { display: flex; gap: 10px; padding: 0 16px 8px; }
+.btn-cook { flex: 2; padding: 15px; border: none; border-radius: 12px; background: var(--olive); color: white; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: transform 0.15s; }
+.btn-cook svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
+.btn-cook:active { transform: scale(0.97); }
+.btn-delete { flex: 1; padding: 15px; border: 0.5px solid rgba(196,98,45,0.3); border-radius: 12px; background: var(--terra-light); color: var(--terra); font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.15s; }
+.btn-delete svg { width: 15px; height: 15px; stroke: var(--terra); fill: none; stroke-width: 2; stroke-linecap: round; }
+.btn-delete:active { transform: scale(0.97); }
+
+#screen-cook { background: var(--warm-brown); padding-bottom: 0 !important; display: flex; flex-direction: column; }
+.cook-header { padding: 52px 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cook-close { background: rgba(255,255,255,0.12); border: none; border-radius: 50%; width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.cook-close svg { width: 18px; height: 18px; stroke: #FDF8F0; fill: none; stroke-width: 2; stroke-linecap: round; }
+.cook-progress-wrap { display: flex; align-items: center; gap: 10px; flex: 1; }
+.cook-progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; }
+.cook-progress-fill { height: 100%; background: var(--terra-mid); border-radius: 4px; transition: width 0.4s ease; }
+.cook-step-label { font-size: 12px; color: var(--terra-mid); white-space: nowrap; }
+.cook-recipe-name { padding: 0 20px 10px; font-family: 'Playfair Display', serif; font-size: 16px; color: var(--terra-mid); }
+.stopwatch { margin: 0 20px 14px; background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+.sw-time { font-family: 'Playfair Display', serif; font-size: 28px; color: #FDF8F0; letter-spacing: 2px; }
+.sw-time.running { color: var(--terra-mid); }
+.sw-btns { display: flex; gap: 8px; }
+.sw-btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: transform 0.12s; display: flex; align-items: center; gap: 5px; }
+.sw-btn:active { transform: scale(0.93); }
+.sw-btn-play { background: var(--terra); color: white; }
+.sw-btn-reset { background: rgba(255,255,255,0.12); color: #FDF8F0; }
+.sw-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.cook-step-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 28px; text-align: center; min-height: 180px; }
+.cook-step-num { font-size: 12px; color: var(--terra-mid); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.cook-step-text { font-family: 'Playfair Display', serif; font-size: 22px; color: #FDF8F0; line-height: 1.5; }
+.cook-ingr-bar { background: rgba(255,255,255,0.07); border-top: 0.5px solid rgba(255,255,255,0.1); padding: 14px 20px; }
+.cook-ingr-title { font-size: 11px; color: var(--terra-mid); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; }
+.cook-ingr-list { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.cook-ingr-list::-webkit-scrollbar { display: none; }
+.cook-ingr-chip { background: rgba(255,255,255,0.1); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 6px 12px; white-space: nowrap; font-size: 12px; color: #FDF8F0; }
+.cook-nav { display: flex; gap: 12px; padding: 14px 20px 36px; background: var(--warm-brown); }
+.cook-btn-prev { flex: 1; padding: 16px; border: 0.5px solid rgba(255,255,255,0.2); border-radius: 14px; background: rgba(255,255,255,0.07); color: #FDF8F0; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.cook-btn-prev svg { width: 18px; height: 18px; stroke: #FDF8F0; fill: none; stroke-width: 2; stroke-linecap: round; }
+.cook-btn-prev:disabled { opacity: 0.3; }
+.cook-btn-next { flex: 2; padding: 16px; border: none; border-radius: 14px; background: var(--terra); color: white; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.15s; }
+.cook-btn-next svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
+.cook-btn-next:active { transform: scale(0.97); }
+.cook-done { background: var(--olive) !important; }
+
+.empty { text-align: center; padding: 48px 20px; }
+.empty-icon { font-size: 44px; margin-bottom: 14px; }
+.empty-title { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 8px; color: var(--warm-brown); }
+.empty-sub { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+.toast { position: fixed; bottom: calc(var(--nav-h) + 24px); left: 50%; transform: translateX(-50%) translateY(20px); background: var(--warm-brown); color: #FDF8F0; padding: 12px 22px; border-radius: 24px; font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 100; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-icon">🍽️</div>
+  <div class="splash-logo">Le Gri<span>'miam</span></div>
+  <div class="splash-sub">Votre carnet de recettes personnel</div>
+</div>
+
+<div id="app">
+  <!-- BANNIÈRE INSTALLATION -->
+  <div id="install-banner">
+    <span>📲 <strong>Installer l'app</strong> sur votre écran d'accueil</span>
+    <button class="install-btn" id="install-btn" onclick="installApp()">Installer</button>
+    <button class="install-close" onclick="closeBanner()">×</button>
+  </div>
+
+  <div class="header" id="main-header">
+    <div class="logo">Le Gri<span>'miam</span></div>
+    <button class="header-action" onclick="showToast('Paramètres bientôt disponibles')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+
+  <div class="screens">
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="hero">
+        <div class="hero-greeting">Bonjour, chef !</div>
+        <div class="hero-title">Que cuisinez-vous<br>aujourd'hui ?</div>
+        <div class="hero-sub">Votre carnet de recettes personnel</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" id="count-recipes">0</div><div class="stat-label">Recettes</div></div>
+        <div class="stat-card"><div class="stat-num" id="count-ingr">0</div><div class="stat-label">Ingrédients uniques</div></div>
+      </div>
+      <div class="section-title">Actions <span>rapides</span></div>
+      <div class="quick-actions">
+        <div class="qa-btn" onclick="openAdd()"><span class="qa-icon">✍️</span><div class="qa-title">Ajouter</div><div class="qa-label">Nouvelle recette</div></div>
+        <div class="qa-btn" onclick="goTo('search')"><span class="qa-icon">🔍</span><div class="qa-title">Chercher</div><div class="qa-label">Selon vos envies</div></div>
+        <div class="qa-btn" onclick="goTo('list')"><span class="qa-icon">📖</span><div class="qa-title">Mes plats</div><div class="qa-label">Toutes les recettes</div></div>
+      </div>
+      <div class="section-title">Récentes <span>recettes</span></div>
+      <div class="recent-list" id="recent-list"></div>
+    </div>
+
+    <!-- LIST -->
+    <div class="screen" id="screen-list">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Chercher une recette…" id="list-search" oninput="filterList()">
+      </div>
+      <div class="filter-row">
+        <div class="filter-chip on" onclick="setFilter('all',this)">Tout</div>
+        <div class="filter-chip" onclick="setFilter('fast',this)">Rapide &lt; 30 min</div>
+        <div class="filter-chip" onclick="setFilter('medium',this)">Moyen 30–60 min</div>
+        <div class="filter-chip" onclick="setFilter('long',this)">Long &gt; 60 min</div>
+      </div>
+      <div class="list-section">
+        <div class="list-count" id="list-count">0 recette</div>
+        <div class="recipe-list" id="recipe-list"></div>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="screen" id="screen-search">
+      <div class="search-hero">
+        <div class="search-hero-title">Recherche intelligente</div>
+        <div class="search-hero-sub">Trouvez le plat parfait selon vos envies</div>
+      </div>
+      <div class="search-panel">
+        <div class="form-label">Ingrédients disponibles</div>
+        <div class="tag-input-row" id="ingr-tags">
+          <div class="tag-placeholder" onclick="addIngredientTag()">+ Ajouter un ingrédient</div>
+        </div>
+        <div class="time-slider-wrap">
+          <div class="form-label">Temps de préparation maximum</div>
+          <div class="time-display" id="time-disp">30 <span>minutes</span></div>
+          <input type="range" class="grimiam" min="5" max="180" step="5" value="30" id="time-range" oninput="updateTime(this)">
+          <div style="display:flex;justify-content:space-between;margin-top:8px;">
+            <span style="font-size:11px;color:var(--text-muted)">5 min</span>
+            <span style="font-size:11px;color:var(--text-muted)">3 heures</span>
+          </div>
+        </div>
+        <div class="form-label" style="margin-top:8px;">Résultats</div>
+        <div id="search-results" style="margin-bottom:16px;"><div style="font-size:13px;color:var(--text-muted);font-style:italic;padding:8px 0;">Lancez une recherche pour voir les suggestions…</div></div>
+        <button class="search-submit" onclick="doSearch()">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Trouver des recettes
+        </button>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT -->
+    <div class="screen" id="screen-add">
+      <div class="add-header mode-add" id="add-header">
+        <div class="add-header-title" id="add-title">Nouvelle recette</div>
+        <div class="add-header-sub" id="add-sub">Immortalisez votre création culinaire</div>
+      </div>
+      <div class="form-panel">
+        <div class="form-group">
+          <label class="form-label">Icône du plat</label>
+          <div class="emoji-pick" id="emoji-pick">
+            <div class="emoji-opt sel" onclick="pickEmoji(this,'🍝')">🍝</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🥗')">🥗</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🍲')">🍲</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🥩')">🥩</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🍜')">🍜</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🥘')">🥘</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🍱')">🍱</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🧁')">🧁</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🥧')">🥧</div>
+            <div class="emoji-opt" onclick="pickEmoji(this,'🫕')">🫕</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom du plat *</label>
+          <input type="text" class="form-input" id="f-name" placeholder="Ex : Ratatouille provençale">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Temps (minutes)</label>
+            <input type="number" class="form-input" id="f-time" placeholder="30" min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Personnes</label>
+            <input type="number" class="form-input" id="f-persons" placeholder="4" min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ingrédients (un par ligne : nom, quantité)</label>
+          <textarea class="form-input form-textarea" id="f-ingr" placeholder="Tomates, 500g&#10;Courgettes, 2&#10;Huile d'olive, 3 c. à soupe&#10;Ail, 2 gousses"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Étapes de préparation (une par ligne)</label>
+          <textarea class="form-input form-textarea" id="f-steps" placeholder="Laver et couper les légumes&#10;Faire revenir l'oignon&#10;Ajouter les légumes et cuire 20 min"></textarea>
+        </div>
+        <input type="hidden" id="f-edit-id">
+        <button class="save-btn" id="save-btn" onclick="saveRecipe()">
+          <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Enregistrer la recette
+        </button>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="screen" id="screen-detail">
+      <div class="detail-topbar">
+        <button class="detail-back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Retour</button>
+        <button class="detail-edit-btn" onclick="openEdit()"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Modifier</button>
+      </div>
+      <div class="detail-hero">
+        <span class="detail-emoji-big" id="detail-emoji">🍝</span>
+        <div class="detail-name" id="detail-name">Nom</div>
+        <div class="detail-meta-row" id="detail-meta"></div>
+      </div>
+      <div class="portions-bar">
+        <div class="portions-label"><strong>Ajuster les portions</strong>Les quantités s'adaptent</div>
+        <div class="portions-ctrl">
+          <button class="portions-btn" onclick="changePortion(-1)">−</button>
+          <span class="portions-num" id="portions-num">4</span>
+          <button class="portions-btn" onclick="changePortion(1)">+</button>
+        </div>
+      </div>
+      <div class="detail-section"><div class="detail-section-title">Ingrédients</div><div id="detail-ingr"></div></div>
+      <div class="detail-section">
+        <div class="detail-section-title">Préparation <span style="font-size:12px;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--text-muted);"> — touchez pour cocher</span></div>
+        <div id="detail-steps"></div>
+      </div>
+      <div class="detail-actions">
+        <button class="btn-cook" onclick="startCooking()"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>Mode cuisine</button>
+        <button class="btn-delete" onclick="deleteRecipe()"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>Supprimer</button>
+      </div>
+    </div>
+
+    <!-- COOKING MODE -->
+    <div class="screen" id="screen-cook">
+      <div class="cook-header">
+        <button class="cook-close" onclick="exitCooking()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        <div class="cook-progress-wrap">
+          <div class="cook-progress-bar"><div class="cook-progress-fill" id="cook-progress" style="width:0%"></div></div>
+          <span class="cook-step-label" id="cook-step-label">1 / 1</span>
+        </div>
+      </div>
+      <div class="cook-recipe-name" id="cook-recipe-name">Recette</div>
+      <div class="stopwatch">
+        <div class="sw-time" id="sw-display">00:00</div>
+        <div class="sw-btns">
+          <button class="sw-btn sw-btn-reset" onclick="swReset()"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>Reset</button>
+          <button class="sw-btn sw-btn-play" id="sw-toggle" onclick="swToggle()"><svg id="sw-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/></svg><span id="sw-label">Lancer</span></button>
+        </div>
+      </div>
+      <div class="cook-step-area">
+        <div class="cook-step-num" id="cook-step-num">ÉTAPE 1</div>
+        <div class="cook-step-text" id="cook-step-text">Chargement…</div>
+      </div>
+      <div class="cook-ingr-bar" id="cook-ingr-bar" style="display:none;">
+        <div class="cook-ingr-title">Ingrédients</div>
+        <div class="cook-ingr-list" id="cook-ingr-list"></div>
+      </div>
+      <div class="cook-nav">
+        <button class="cook-btn-prev" id="cook-prev" onclick="cookNav(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Précédent</button>
+        <button class="cook-btn-next" id="cook-next" onclick="cookNav(1)">Suivant<svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav" id="main-nav">
+    <button class="nav-btn active" id="nav-home" onclick="goTo('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="nav-label">Accueil</span></button>
+    <button class="nav-btn" id="nav-list" onclick="goTo('list')"><div class="nav-icon"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><span class="nav-label">Mes plats</span></button>
+    <button class="nav-btn" id="nav-search" onclick="goTo('search')"><div class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div><span class="nav-label">Recherche</span></button>
+    <button class="nav-btn" id="nav-add" onclick="openAdd()"><div class="nav-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span class="nav-label">Ajouter</span></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DONNÉES ──
+let recipes = JSON.parse(localStorage.getItem('grimiam_recipes') || '[]');
+let currentFilter = 'all', selectedEmoji = '🍝', ingrTags = [];
+let currentDetailId = null, previousScreen = 'home';
+let currentPortions = 4, basePortions = 4;
+let cookSteps = [], cookIdx = 0;
+let swSeconds = 0, swRunning = false, swInterval = null;
+let deferredInstallPrompt = null;
+
+// ── PWA : SERVICE WORKER ──
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW enregistré :', reg.scope))
+      .catch(err => console.warn('SW erreur :', err));
+  });
+}
+
+// ── PWA : INSTALL PROMPT (Android/Chrome) ──
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!localStorage.getItem('install-dismissed')) {
+    document.getElementById('install-banner').classList.add('show');
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-banner').classList.remove('show');
+  showToast('✅ App installée !');
+});
+
+function installApp() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(choice => {
+      if (choice.outcome === 'accepted') showToast('✅ Installation lancée !');
+      deferredInstallPrompt = null;
+      document.getElementById('install-banner').classList.remove('show');
+    });
+  }
+}
+
+function closeBanner() {
+  document.getElementById('install-banner').classList.remove('show');
+  localStorage.setItem('install-dismissed', '1');
+}
+
+// ── SPLASH ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('splash').classList.add('hide'), 1200);
+});
+
+// ── CHRONOMÈTRE ──
+function swToggle() {
+  if (swRunning) {
+    clearInterval(swInterval); swRunning = false;
+    document.getElementById('sw-display').classList.remove('running');
+    document.getElementById('sw-icon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>';
+    document.getElementById('sw-label').textContent = 'Lancer';
+  } else {
+    swRunning = true;
+    document.getElementById('sw-display').classList.add('running');
+    document.getElementById('sw-icon').innerHTML = '<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>';
+    document.getElementById('sw-label').textContent = 'Pause';
+    swInterval = setInterval(() => {
+      swSeconds++;
+      const m = String(Math.floor(swSeconds / 60)).padStart(2,'0');
+      const s = String(swSeconds % 60).padStart(2,'0');
+      document.getElementById('sw-display').textContent = m + ':' + s;
+    }, 1000);
+  }
+}
+function swReset() {
+  clearInterval(swInterval); swRunning = false; swSeconds = 0;
+  document.getElementById('sw-display').textContent = '00:00';
+  document.getElementById('sw-display').classList.remove('running');
+  document.getElementById('sw-icon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>';
+  document.getElementById('sw-label').textContent = 'Lancer';
+}
+
+// ── NAVIGATION ──
+function goTo(screen) {
+  const order = ['home','list','search','add','detail','cook'];
+  const cur = document.querySelector('.screen.active');
+  const curId = cur ? cur.id.replace('screen-','') : 'home';
+  previousScreen = curId;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active','left'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (order.indexOf(curId) < order.indexOf(screen) && cur) cur.classList.add('left');
+  document.getElementById('screen-'+screen).classList.add('active');
+  const navEl = document.getElementById('nav-'+screen);
+  if (navEl) navEl.classList.add('active');
+  const isCook = screen === 'cook';
+  document.getElementById('main-header').style.display = isCook ? 'none' : '';
+  document.getElementById('main-nav').style.display = isCook ? 'none' : '';
+  if (screen === 'list') renderList();
+  if (screen === 'home') renderHome();
+}
+function goBack() { goTo(previousScreen || 'home'); }
+function exitCooking() { swReset(); goTo('detail'); }
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── EMOJI ──
+function pickEmoji(el, emoji) {
+  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel'); selectedEmoji = emoji;
+}
+
+// ── ADD / EDIT ──
+function openAdd() {
+  ['f-edit-id','f-name','f-time','f-persons','f-ingr','f-steps'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('add-header').className = 'add-header mode-add';
+  document.getElementById('add-title').textContent = 'Nouvelle recette';
+  document.getElementById('add-sub').textContent = 'Immortalisez votre création culinaire';
+  document.getElementById('save-btn').innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Enregistrer la recette`;
+  selectedEmoji = '🍝';
+  document.querySelectorAll('.emoji-opt').forEach((e,i) => e.classList.toggle('sel', i===0));
+  goTo('add');
+}
+
+function openEdit() {
+  const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
+  document.getElementById('f-edit-id').value = r.id;
+  document.getElementById('f-name').value = r.name;
+  document.getElementById('f-time').value = r.time || '';
+  document.getElementById('f-persons').value = r.persons || '';
+  document.getElementById('f-ingr').value = r.ingredients.join('\n');
+  document.getElementById('f-steps').value = r.steps.join('\n');
+  document.getElementById('add-header').className = 'add-header mode-edit';
+  document.getElementById('add-title').textContent = 'Modifier la recette';
+  document.getElementById('add-sub').textContent = r.name;
+  document.getElementById('save-btn').innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Mettre à jour`;
+  selectedEmoji = r.emoji;
+  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.toggle('sel', e.textContent === r.emoji));
+  goTo('add');
+}
+
+function saveRecipe() {
+  const name = document.getElementById('f-name').value.trim();
+  const time = parseInt(document.getElementById('f-time').value) || 0;
+  const persons = parseInt(document.getElementById('f-persons').value) || 0;
+  const ingredients = document.getElementById('f-ingr').value.trim().split('\n').map(l=>l.trim()).filter(Boolean);
+  const steps = document.getElementById('f-steps').value.trim().split('\n').map(l=>l.trim()).filter(Boolean);
+  const editId = document.getElementById('f-edit-id').value;
+  if (!name) { showToast('⚠️ Donnez un nom au plat'); return; }
+  if (editId) {
+    const idx = recipes.findIndex(r => r.id == editId);
+    if (idx !== -1) { recipes[idx] = { ...recipes[idx], emoji: selectedEmoji, name, time, persons, ingredients, steps }; }
+    localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
+    showToast('✅ Recette mise à jour !');
+    openDetail(recipes[idx].id);
+  } else {
+    recipes.unshift({ id: Date.now(), emoji: selectedEmoji, name, time, persons, ingredients, steps, date: new Date().toLocaleDateString('fr-FR') });
+    localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
+    showToast('✅ Recette enregistrée !');
+    goTo('home');
+  }
+}
+
+function deleteRecipe() {
+  if (!currentDetailId || !confirm('Supprimer cette recette ?')) return;
+  recipes = recipes.filter(r => r.id !== currentDetailId);
+  localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
+  showToast('🗑️ Recette supprimée'); goTo('home');
+}
+
+// ── PORTIONS ──
+function changePortion(delta) {
+  currentPortions = Math.max(1, currentPortions + delta);
+  document.getElementById('portions-num').textContent = currentPortions;
+  renderIngredients(recipes.find(x => x.id === currentDetailId));
+}
+function scaleQty(str, base, current) {
+  if (!base || base === current) return str;
+  return str.replace(/(\d+([.,]\d+)?)/g, (_, num) => {
+    const s = parseFloat(num.replace(',','.')) * current / base;
+    return Number.isInteger(s) ? s : s.toFixed(1).replace(/\.0$/,'');
+  });
+}
+
+// ── DETAIL ──
+function openDetail(id) {
+  const r = recipes.find(x => x.id === id); if (!r) return;
+  currentDetailId = id; basePortions = r.persons || 4; currentPortions = basePortions;
+  document.getElementById('detail-emoji').textContent = r.emoji;
+  document.getElementById('detail-name').textContent = r.name;
+  document.getElementById('portions-num').textContent = currentPortions;
+  const meta = document.getElementById('detail-meta');
+  meta.innerHTML = '';
+  if (r.time) meta.innerHTML += `<div class="detail-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${r.time} min</div>`;
+  if (r.persons) meta.innerHTML += `<div class="detail-badge"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${r.persons} pers.</div>`;
+  meta.innerHTML += `<div class="detail-badge">${r.ingredients.length} ingr.</div>`;
+  renderIngredients(r); renderSteps(r); goTo('detail');
+}
+
+function renderIngredients(r) {
+  if (!r) return;
+  document.getElementById('detail-ingr').innerHTML = r.ingredients.length
+    ? r.ingredients.map(line => {
+        const p = line.split(','); const name = p[0].trim(); const qty = p.slice(1).join(',').trim();
+        return `<div class="ingr-item"><div class="ingr-left"><div class="ingr-dot"></div><span class="ingr-name">${name}</span></div>${qty?`<span class="ingr-qty">${scaleQty(qty,basePortions,currentPortions)}</span>`:''}</div>`;
+      }).join('')
+    : '<p style="font-size:13px;color:var(--text-muted)">Aucun ingrédient renseigné.</p>';
+}
+
+function renderSteps(r) {
+  document.getElementById('detail-steps').innerHTML = r.steps && r.steps.length
+    ? r.steps.map((s,i) => `<div class="step-item" onclick="toggleStep(this,${i})"><div class="step-num" id="snum-${i}">${i+1}</div><div class="step-text">${s}</div></div>`).join('')
+    : '<p style="font-size:13px;color:var(--text-muted)">Aucune étape renseignée.</p>';
+}
+
+function toggleStep(el, i) {
+  const num = el.querySelector('.step-num'); const txt = el.querySelector('.step-text');
+  const done = txt.classList.toggle('done'); num.classList.toggle('done', done);
+  num.innerHTML = done ? `<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;"><polyline points="20 6 9 17 4 12"/></svg>` : String(i+1);
+}
+
+// ── COOKING MODE ──
+function startCooking() {
+  const r = recipes.find(x => x.id === currentDetailId);
+  if (!r || !r.steps || !r.steps.length) { showToast('Aucune étape à afficher'); return; }
+  cookSteps = r.steps; cookIdx = 0; swReset();
+  document.getElementById('cook-recipe-name').textContent = r.emoji + '  ' + r.name;
+  renderCookStep(r); goTo('cook');
+}
+
+function renderCookStep(r) {
+  const total = cookSteps.length, pct = ((cookIdx+1)/total*100).toFixed(0);
+  document.getElementById('cook-progress').style.width = pct+'%';
+  document.getElementById('cook-step-label').textContent = `${cookIdx+1} / ${total}`;
+  document.getElementById('cook-step-num').textContent = `ÉTAPE ${cookIdx+1}`;
+  document.getElementById('cook-step-text').textContent = cookSteps[cookIdx];
+  document.getElementById('cook-prev').disabled = cookIdx === 0;
+  const isLast = cookIdx === total-1;
+  const nb = document.getElementById('cook-next');
+  nb.className = 'cook-btn-next' + (isLast?' cook-done':'');
+  nb.innerHTML = isLast ? `<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;"><polyline points="20 6 9 17 4 12"/></svg> Terminé !` : `Suivant <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`;
+  if (r && r.ingredients.length) {
+    document.getElementById('cook-ingr-bar').style.display = 'block';
+    document.getElementById('cook-ingr-list').innerHTML = r.ingredients.slice(0,8).map(i => {
+      const p = i.split(','); return `<div class="cook-ingr-chip">${p[0].trim()}${p[1]?' · '+scaleQty(p.slice(1).join(',').trim(),basePortions,currentPortions):''}</div>`;
+    }).join('');
+  }
+}
+
+function cookNav(dir) {
+  const r = recipes.find(x => x.id === currentDetailId);
+  if (dir === 1 && cookIdx === cookSteps.length-1) { swReset(); showToast('🎉 Bon appétit !'); goTo('detail'); return; }
+  cookIdx = Math.max(0, Math.min(cookSteps.length-1, cookIdx+dir));
+  renderCookStep(r);
+}
+
+// ── LISTES ──
+function renderRecipeCard(r) {
+  return `<div class="recipe-card" onclick="openDetail(${r.id})">
+    <div class="recipe-emoji">${r.emoji}</div>
+    <div class="recipe-info">
+      <div class="recipe-name">${r.name}</div>
+      <div class="recipe-meta">
+        <span class="recipe-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${r.time?r.time+' min':'?'}</span>
+        ${r.persons?`<span class="recipe-tag"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${r.persons} pers.</span>`:''}
+        <span class="recipe-tag">${r.ingredients.length} ingr.</span>
+      </div>
+    </div>
+    <div class="recipe-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+  </div>`;
+}
+
+function renderHome() {
+  const recent = recipes.slice(0,5);
+  document.getElementById('recent-list').innerHTML = recent.length
+    ? recent.map(renderRecipeCard).join('')
+    : `<div class="empty"><div class="empty-icon">🍳</div><div class="empty-title">Aucune recette encore</div><div class="empty-sub">Commencez par ajouter<br>votre première recette !</div></div>`;
+  document.getElementById('count-recipes').textContent = recipes.length;
+  document.getElementById('count-ingr').textContent = new Set(recipes.flatMap(r => r.ingredients.map(i => i.split(',')[0].trim()))).size;
+}
+
+function renderList() { filterList(); }
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on'); filterList();
+}
+
+function filterList() {
+  const q = (document.getElementById('list-search').value||'').toLowerCase();
+  const filtered = recipes.filter(r => {
+    const mQ = !q || r.name.toLowerCase().includes(q) || r.ingredients.some(i => i.toLowerCase().includes(q));
+    const mF = currentFilter==='all' || (currentFilter==='fast'&&r.time>0&&r.time<30) || (currentFilter==='medium'&&r.time>=30&&r.time<=60) || (currentFilter==='long'&&r.time>60);
+    return mQ && mF;
+  });
+  document.getElementById('list-count').textContent = filtered.length+' recette'+(filtered.length>1?'s':'');
+  document.getElementById('recipe-list').innerHTML = filtered.length
+    ? filtered.map(renderRecipeCard).join('')
+    : `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">Aucun résultat</div><div class="empty-sub">Essayez d'autres critères !</div></div>`;
+}
+
+function updateTime(el) {
+  const v = parseInt(el.value), h = Math.floor(v/60), m = v%60;
+  document.getElementById('time-disp').innerHTML = v>=60?`${h}h${m?m:''} <span>${m?'min':''}</span>`:`${v} <span>minutes</span>`;
+  el.style.background = `linear-gradient(to right, var(--olive) ${((v-5)/175*100).toFixed(1)}%, rgba(92,58,30,0.15) ${((v-5)/175*100).toFixed(1)}%)`;
+}
+
+function addIngredientTag() {
+  const val = prompt('Ajouter un ingrédient :'); if (!val||!val.trim()) return;
+  ingrTags.push(val.trim()); renderIngrTags();
+}
+function removeTag(i) { ingrTags.splice(i,1); renderIngrTags(); }
+function renderIngrTags() {
+  document.getElementById('ingr-tags').innerHTML =
+    ingrTags.map((t,i)=>`<div class="tag">${t}<svg onclick="removeTag(${i})" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>`).join('')
+    +`<div class="tag-placeholder" onclick="addIngredientTag()">+ Ajouter</div>`;
+}
+
+function doSearch() {
+  const maxTime = parseInt(document.getElementById('time-range').value);
+  const results = recipes.filter(r => (!r.time||r.time<=maxTime) && (ingrTags.length===0||ingrTags.some(tag=>r.name.toLowerCase().includes(tag.toLowerCase())||r.ingredients.some(i=>i.toLowerCase().includes(tag.toLowerCase())))));
+  document.getElementById('search-results').innerHTML = results.length
+    ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">${results.length} plat${results.length>1?'s':''} trouvé${results.length>1?'s':''}</div>`+results.map(renderRecipeCard).join('')
+    : `<div style="font-size:13px;color:var(--text-muted);font-style:italic;padding:8px 0;">Aucun plat trouvé avec ces critères.</div>`;
+}
+
+renderHome();
+</script>
+</body>
+</html>

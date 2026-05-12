@@ -1,0 +1,25 @@
+{
+  "name": "Le Gri'miam",
+  "short_name": "Gri'miam",
+  "description": "Votre carnet de recettes personnel",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5C3A1E",
+  "theme_color": "#5C3A1E",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
