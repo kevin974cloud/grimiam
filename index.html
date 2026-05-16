@@ -17,7 +17,8 @@
 :root {
   --cream: #FDF8F0; --warm-brown: #5C3A1E; --terra: #C4622D;
   --terra-light: #F5E6DC; --terra-mid: #E8A882; --olive: #6B7A3C;
-  --olive-light: #E8EDD5; --text: #2C1A0E; --text-muted: #8C6E58;
+  --olive-light: #E8EDD5; --gold: #D4A017; --gold-light: #FDF3DC;
+  --text: #2C1A0E; --text-muted: #8C6E58;
   --border: rgba(92,58,30,0.15); --card-bg: #FFFCF7; --nav-h: 72px;
 }
 html, body { height: 100%; overflow: hidden; background: #5C3A1E; font-family: 'DM Sans', sans-serif; color: var(--text); }
@@ -31,11 +32,11 @@ html, body { height: 100%; overflow: hidden; background: #5C3A1E; font-family: '
 .splash-logo span { color: var(--terra-mid); }
 .splash-sub { font-size: 13px; color: rgba(253,248,240,0.45); }
 
-/* INSTALL BANNER */
+/* INSTALL */
 #install-banner { display: none; background: var(--olive); color: #FDF8F0; padding: 12px 16px; align-items: center; gap: 10px; flex-shrink: 0; font-size: 13px; }
 #install-banner.show { display: flex; }
-.install-btn { margin-left: auto; background: rgba(255,255,255,0.2); border: none; border-radius: 20px; padding: 6px 14px; color: #FDF8F0; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; white-space: nowrap; }
-.install-close { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 20px; cursor: pointer; padding: 0 2px; line-height: 1; }
+.install-btn { margin-left: auto; background: rgba(255,255,255,0.2); border: none; border-radius: 20px; padding: 6px 14px; color: #FDF8F0; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.install-close { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 20px; cursor: pointer; padding: 0 2px; }
 
 /* HEADER */
 .header { background: var(--warm-brown); padding: 52px 20px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
@@ -80,14 +81,16 @@ html, body { height: 100%; overflow: hidden; background: #5C3A1E; font-family: '
 .recent-list { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 10px; }
 
 /* RECIPE CARD */
-.recipe-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.15s; }
+.recipe-card { background: var(--card-bg); border: 0.5px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.15s; }
 .recipe-card:active { background: var(--terra-light); transform: scale(0.98); }
-.recipe-emoji { width: 50px; height: 50px; border-radius: 12px; background: var(--terra-light); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.recipe-emoji { width: 50px; height: 50px; border-radius: 12px; background: var(--terra-light); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; position: relative; }
+.recipe-fav-badge { position: absolute; top: -4px; right: -4px; font-size: 13px; line-height: 1; }
 .recipe-info { flex: 1; min-width: 0; }
-.recipe-name { font-weight: 500; font-size: 15px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.recipe-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+.recipe-name { font-weight: 500; font-size: 15px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recipe-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .recipe-tag { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 3px; }
 .recipe-tag svg { width: 11px; height: 11px; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
+.recipe-cat-badge { font-size: 10px; background: var(--terra-light); color: var(--terra); border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
 .recipe-score { font-size: 11px; color: var(--olive); font-weight: 500; background: var(--olive-light); border-radius: 10px; padding: 2px 8px; }
 .recipe-chevron svg { width: 16px; height: 16px; stroke: var(--border); fill: none; stroke-width: 2; stroke-linecap: round; }
 
@@ -97,10 +100,15 @@ html, body { height: 100%; overflow: hidden; background: #5C3A1E; font-family: '
 .search-bar input:focus { border-color: var(--terra-mid); }
 .search-bar input::placeholder { color: var(--text-muted); }
 .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; }
-.filter-row { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; scrollbar-width: none; }
+.filter-row { display: flex; gap: 8px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none; }
 .filter-row::-webkit-scrollbar { display: none; }
 .filter-chip { border: 0.5px solid var(--border); border-radius: 20px; padding: 7px 14px; font-size: 12px; color: var(--text-muted); background: var(--card-bg); cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
 .filter-chip.on { background: var(--terra-light); border-color: var(--terra-mid); color: var(--terra); font-weight: 500; }
+.filter-chip.fav-chip.on { background: var(--gold-light); border-color: var(--gold); color: var(--gold); }
+.cat-row { display: flex; gap: 8px; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; }
+.cat-row::-webkit-scrollbar { display: none; }
+.cat-chip { border: 0.5px solid var(--border); border-radius: 20px; padding: 6px 12px; font-size: 12px; color: var(--text-muted); background: var(--card-bg); cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.cat-chip.on { background: var(--terra-light); border-color: var(--terra-mid); color: var(--terra); font-weight: 500; }
 .list-section { padding: 0 16px; }
 .list-count { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
 .recipe-list { display: flex; flex-direction: column; gap: 8px; }
@@ -122,17 +130,9 @@ html, body { height: 100%; overflow: hidden; background: #5C3A1E; font-family: '
 .time-display span { font-size: 14px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
 input[type=range].grimiam { width: 100%; -webkit-appearance: none; height: 4px; border-radius: 4px; border: none; outline: none; background: linear-gradient(to right, var(--olive) 19%, rgba(92,58,30,0.15) 19%); }
 input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--olive); cursor: pointer; border: 3px solid white; box-shadow: 0 1px 6px rgba(107,122,60,0.4); }
-.persons-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.persons-row .form-label { margin: 0; flex: none; }
-.persons-filter-btn { border: 0.5px solid var(--border); border-radius: 20px; padding: 7px 14px; font-size: 12px; color: var(--text-muted); background: var(--card-bg); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
-.persons-filter-btn.on { background: var(--olive-light); border-color: rgba(107,122,60,0.4); color: var(--olive); font-weight: 500; }
 .search-submit { width: 100%; background: var(--olive); color: #FDF8F0; border: none; border-radius: 14px; padding: 16px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
 .search-submit:active { transform: scale(0.98); }
 .search-submit svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
-.result-score-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-.score-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--olive); }
-.score-dot.half { background: linear-gradient(to right, var(--olive) 50%, var(--border) 50%); }
-.score-dot.empty { background: var(--border); }
 
 /* ADD / EDIT */
 .add-header { padding: 20px 20px 28px; margin-bottom: -16px; }
@@ -150,21 +150,25 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 .emoji-opt { width: 46px; height: 46px; border-radius: 12px; background: var(--cream); border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; transition: all 0.15s; }
 .emoji-opt.sel { background: var(--terra-light); border-color: var(--terra-mid); transform: scale(1.1); }
 
-/* ── INGREDIENT TABLE ── */
+/* CATEGORY PICKER */
+.cat-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-opt { border: 0.5px solid var(--border); border-radius: 20px; padding: 7px 14px; font-size: 13px; color: var(--text-muted); background: var(--cream); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.cat-opt.sel { background: var(--terra-light); border-color: var(--terra-mid); color: var(--terra); font-weight: 500; }
+
+/* INGREDIENT TABLE */
 .ingr-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
 .ingr-table th { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding: 0 8px 8px; text-align: left; font-weight: 500; }
 .ingr-table th:last-child { width: 36px; }
-.ingr-table td { padding: 4px 4px; vertical-align: middle; }
+.ingr-table td { padding: 4px; vertical-align: middle; }
 .ingr-table td:last-child { text-align: center; }
 .ingr-cell { width: 100%; background: var(--cream); border: 0.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
 .ingr-cell:focus { border-color: var(--terra-mid); background: white; }
-.ingr-del-btn { width: 28px; height: 28px; border-radius: 50%; background: none; border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; }
-.ingr-del-btn:active { background: var(--terra-light); }
+.ingr-del-btn { width: 28px; height: 28px; border-radius: 50%; background: none; border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .ingr-del-btn svg { width: 13px; height: 13px; stroke: var(--text-muted); fill: none; stroke-width: 2; stroke-linecap: round; }
-.ingr-add-btn { width: 100%; padding: 10px; border: 0.5px dashed var(--border); border-radius: 12px; background: none; color: var(--text-muted); font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ingr-add-btn { width: 100%; padding: 10px; border: 0.5px dashed var(--border); border-radius: 12px; background: none; color: var(--text-muted); font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .ingr-add-btn:active { background: var(--terra-light); color: var(--terra); }
 .ingr-add-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
-.form-textarea { width: 100%; background: var(--cream); border: 0.5px solid var(--border); border-radius: 12px; padding: 13px 14px; font-size: 15px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; min-height: 110px; resize: vertical; transition: border-color 0.2s; }
+.form-textarea { width: 100%; background: var(--cream); border: 0.5px solid var(--border); border-radius: 12px; padding: 13px 14px; font-size: 15px; color: var(--text); font-family: 'DM Sans', sans-serif; outline: none; min-height: 110px; resize: vertical; }
 .form-textarea:focus { border-color: var(--terra-mid); background: white; }
 .save-btn { width: 100%; background: var(--terra); color: white; border: none; border-radius: 14px; padding: 17px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; margin-top: 8px; transition: transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .save-btn:active { transform: scale(0.98); }
@@ -174,10 +178,16 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 .detail-topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 16px 0; }
 .detail-back { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--terra); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; }
 .detail-back svg { width: 18px; height: 18px; stroke: var(--terra); fill: none; stroke-width: 2; stroke-linecap: round; }
-.detail-edit-btn { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--warm-brown); cursor: pointer; background: var(--terra-light); border: 0.5px solid var(--terra-mid); border-radius: 20px; padding: 6px 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; }
-.detail-edit-btn svg { width: 14px; height: 14px; stroke: var(--warm-brown); fill: none; stroke-width: 2; stroke-linecap: round; }
+.detail-actions-top { display: flex; gap: 8px; }
+.detail-icon-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--terra-light); border: 0.5px solid var(--terra-mid); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; transition: transform 0.15s; }
+.detail-icon-btn:active { transform: scale(0.9); }
+.detail-icon-btn svg { width: 16px; height: 16px; stroke: var(--warm-brown); fill: none; stroke-width: 2; stroke-linecap: round; }
 .detail-hero { padding: 16px 20px 0; }
-.detail-emoji-big { font-size: 56px; margin-bottom: 12px; display: block; }
+.detail-emoji-wrap { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+.detail-emoji-big { font-size: 56px; line-height: 1; }
+.detail-badges-col { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.cat-tag { background: var(--terra-light); border: 0.5px solid var(--terra-mid); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--terra); display: inline-flex; align-items: center; gap: 4px; }
+.fav-tag { background: var(--gold-light); border: 0.5px solid var(--gold); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--gold); display: inline-flex; align-items: center; gap: 4px; }
 .detail-name { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--warm-brown); line-height: 1.2; margin-bottom: 14px; }
 .detail-meta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .detail-badge { background: var(--terra-light); border: 0.5px solid var(--terra-mid); border-radius: 20px; padding: 6px 12px; font-size: 12px; color: var(--terra); display: flex; align-items: center; gap: 4px; }
@@ -194,10 +204,10 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 .ingr-detail-table { width: 100%; border-collapse: collapse; }
 .ingr-detail-table th { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; padding: 0 0 10px; text-align: left; }
 .ingr-detail-table th:last-child { text-align: right; }
-.ingr-detail-table td { padding: 9px 0; border-bottom: 0.5px solid var(--border); font-size: 14px; vertical-align: middle; }
+.ingr-detail-table td { padding: 9px 0; border-bottom: 0.5px solid var(--border); font-size: 14px; }
 .ingr-detail-table tr:last-child td { border-bottom: none; }
 .ingr-detail-table td:first-child { display: flex; align-items: center; gap: 10px; }
-.ingr-detail-table td:last-child { text-align: right; color: var(--terra); font-weight: 500; white-space: nowrap; }
+.ingr-detail-table td:last-child { text-align: right; color: var(--terra); font-weight: 500; }
 .ingr-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); flex-shrink: 0; }
 .step-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 0.5px solid var(--border); cursor: pointer; }
 .step-item:last-child { border-bottom: none; }
@@ -205,15 +215,16 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 .step-num.done { background: var(--olive); }
 .step-text { font-size: 14px; line-height: 1.65; color: var(--text); flex: 1; transition: opacity 0.2s; }
 .step-text.done { opacity: 0.4; text-decoration: line-through; }
-.detail-actions { display: flex; gap: 10px; padding: 0 16px 8px; }
-.btn-cook { flex: 2; padding: 15px; border: none; border-radius: 12px; background: var(--olive); color: white; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: transform 0.15s; }
-.btn-cook svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; }
-.btn-cook:active { transform: scale(0.97); }
-.btn-delete { flex: 1; padding: 15px; border: 0.5px solid rgba(196,98,45,0.3); border-radius: 12px; background: var(--terra-light); color: var(--terra); font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.15s; }
-.btn-delete svg { width: 15px; height: 15px; stroke: var(--terra); fill: none; stroke-width: 2; stroke-linecap: round; }
-.btn-delete:active { transform: scale(0.97); }
+.detail-action-row { display: flex; gap: 10px; padding: 0 16px 8px; flex-wrap: wrap; }
+.btn-action { flex: 1; min-width: 0; padding: 13px 8px; border: none; border-radius: 12px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.15s; white-space: nowrap; }
+.btn-action:active { transform: scale(0.97); }
+.btn-action svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; }
+.btn-cook { background: var(--olive); color: white; }
+.btn-shop { background: var(--olive-light); color: var(--olive); border: 0.5px solid rgba(107,122,60,0.3); }
+.btn-share { background: var(--terra-light); color: var(--terra); border: 0.5px solid var(--terra-mid); }
+.btn-delete { background: #FEE2E2; color: #DC2626; border: 0.5px solid #FECACA; }
 
-/* ===== COOKING MODE ===== */
+/* COOKING MODE */
 #screen-cook { background: var(--warm-brown); padding-bottom: 0 !important; display: flex; flex-direction: column; }
 .cook-header { padding: 52px 20px 16px; display: flex; align-items: center; gap: 12px; }
 .cook-close { background: rgba(255,255,255,0.12); border: none; border-radius: 50%; width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -223,44 +234,23 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 .cook-progress-fill { height: 100%; background: var(--terra-mid); border-radius: 4px; transition: width 0.4s; }
 .cook-step-label { font-size: 12px; color: var(--terra-mid); white-space: nowrap; }
 .cook-recipe-name { padding: 0 20px 12px; font-family: 'Playfair Display', serif; font-size: 16px; color: var(--terra-mid); }
-
-/* ── TIMER ── */
 .timer-box { margin: 0 20px 12px; background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 18px; padding: 14px 16px; }
 .timer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .timer-label { font-size: 11px; color: var(--terra-mid); text-transform: uppercase; letter-spacing: 0.8px; }
-.timer-set-row { display: flex; align-items: center; gap: 6px; }
-.timer-set-btn { background: rgba(255,255,255,0.1); border: none; border-radius: 8px; padding: 4px 10px; font-size: 12px; color: rgba(255,255,255,0.7); font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.15s; }
-.timer-set-btn:active { background: rgba(255,255,255,0.2); }
+.timer-set-btn { background: rgba(255,255,255,0.1); border: none; border-radius: 8px; padding: 4px 12px; font-size: 12px; color: rgba(255,255,255,0.8); font-family: 'DM Sans', sans-serif; cursor: pointer; }
 .timer-display-row { display: flex; align-items: center; justify-content: space-between; }
 .timer-display { font-family: 'Playfair Display', serif; font-size: 38px; color: #FDF8F0; letter-spacing: 3px; line-height: 1; transition: color 0.3s; }
 .timer-display.warning { color: #F5A623; }
 .timer-display.danger { color: #E74C3C; animation: pulse 0.8s ease-in-out infinite; }
 .timer-display.finished { color: var(--olive-light); }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.5} }
 .timer-btns { display: flex; gap: 8px; }
-.timer-btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: transform 0.12s; display: flex; align-items: center; gap: 5px; }
-.timer-btn:active { transform: scale(0.93); }
+.timer-btn { border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+.timer-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 .timer-btn-play { background: var(--terra); color: white; }
 .timer-btn-reset { background: rgba(255,255,255,0.12); color: #FDF8F0; }
-.timer-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 .timer-progress { width: 100%; height: 3px; background: rgba(255,255,255,0.15); border-radius: 3px; margin-top: 12px; overflow: hidden; }
 .timer-progress-fill { height: 100%; background: var(--terra-mid); border-radius: 3px; transition: width 1s linear, background 0.3s; }
-
-/* TIMER SETUP MODAL */
-.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-.modal-overlay.show { opacity: 1; pointer-events: all; }
-.modal-sheet { background: var(--card-bg); border-radius: 24px 24px 0 0; padding: 24px 20px 48px; width: 100%; max-width: 430px; transform: translateY(100%); transition: transform 0.3s cubic-bezier(.4,0,.2,1); }
-.modal-overlay.show .modal-sheet { transform: translateY(0); }
-.modal-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--warm-brown); margin-bottom: 20px; text-align: center; }
-.duration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-.dur-btn { border: 0.5px solid var(--border); border-radius: 12px; padding: 14px 8px; background: var(--cream); font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; text-align: center; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
-.dur-btn:active, .dur-btn.sel { background: var(--terra-light); border-color: var(--terra-mid); color: var(--terra); }
-.dur-custom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
-.dur-custom-row input { flex: 1; background: var(--cream); border: 0.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 22px; color: var(--text); font-family: 'Playfair Display', serif; outline: none; text-align: center; }
-.dur-custom-row input:focus { border-color: var(--terra-mid); }
-.dur-custom-row span { font-size: 13px; color: var(--text-muted); }
-.modal-confirm { width: 100%; background: var(--terra); color: white; border: none; border-radius: 14px; padding: 16px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; }
-
 .cook-step-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 28px; text-align: center; min-height: 160px; }
 .cook-step-num { font-size: 12px; color: var(--terra-mid); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
 .cook-step-text { font-family: 'Playfair Display', serif; font-size: 22px; color: #FDF8F0; line-height: 1.5; }
@@ -278,18 +268,63 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 .cook-btn-next:active { transform: scale(0.97); }
 .cook-done { background: var(--olive) !important; }
 
-/* ===== SETTINGS ===== */
+/* MODAL GÉNÉRIQUE */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-sheet { background: var(--card-bg); border-radius: 24px 24px 0 0; padding: 24px 20px 40px; width: 100%; max-width: 430px; transform: translateY(100%); transition: transform 0.3s cubic-bezier(.4,0,.2,1); max-height: 90vh; overflow-y: auto; }
+.modal-overlay.show .modal-sheet { transform: translateY(0); }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--warm-brown); margin-bottom: 4px; }
+.modal-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.modal-close { position: absolute; top: 20px; right: 20px; background: var(--cream); border: 0.5px solid var(--border); border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: var(--text-muted); }
+
+/* TIMER MODAL */
+.duration-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
+.dur-btn { border: 0.5px solid var(--border); border-radius: 12px; padding: 14px 8px; background: var(--cream); font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; text-align: center; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.dur-btn.sel, .dur-btn:active { background: var(--terra-light); border-color: var(--terra-mid); color: var(--terra); }
+.dur-custom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.dur-custom-row input { flex: 1; background: var(--cream); border: 0.5px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 22px; color: var(--text); font-family: 'Playfair Display', serif; outline: none; text-align: center; }
+.dur-custom-row input:focus { border-color: var(--terra-mid); }
+.dur-custom-row span { font-size: 13px; color: var(--text-muted); }
+.modal-confirm { width: 100%; background: var(--terra); color: white; border: none; border-radius: 14px; padding: 16px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; }
+
+/* SHOPPING LIST MODAL */
+.shop-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.shop-portions-ctrl { display: flex; align-items: center; gap: 10px; }
+.shop-portions-btn { width: 30px; height: 30px; border-radius: 50%; border: 0.5px solid var(--border); background: var(--cream); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: var(--terra); }
+.shop-portions-num { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--warm-brown); min-width: 20px; text-align: center; }
+.shop-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--border); cursor: pointer; }
+.shop-item:last-child { border-bottom: none; }
+.shop-check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.shop-check.checked { background: var(--olive); border-color: var(--olive); }
+.shop-check.checked svg { display: block; }
+.shop-check svg { width: 12px; height: 12px; stroke: white; fill: none; stroke-width: 2.5; stroke-linecap: round; display: none; }
+.shop-name { flex: 1; font-size: 14px; transition: opacity 0.2s; }
+.shop-name.checked { opacity: 0.4; text-decoration: line-through; }
+.shop-qty { font-size: 13px; color: var(--terra); font-weight: 500; }
+.shop-actions { display: flex; gap: 8px; margin-top: 20px; }
+.shop-btn { flex: 1; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; border: none; }
+.shop-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.shop-btn-copy { background: var(--olive); color: white; }
+.shop-btn-reset { background: var(--cream); color: var(--text-muted); border: 0.5px solid var(--border); }
+
+/* SHARE MODAL */
+.share-text-box { background: var(--cream); border: 0.5px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px; color: var(--text); line-height: 1.7; white-space: pre-wrap; max-height: 280px; overflow-y: auto; margin-bottom: 16px; font-family: 'DM Sans', sans-serif; }
+.share-btn { width: 100%; padding: 14px; border: none; border-radius: 14px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.share-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.share-btn-copy { background: var(--terra); color: white; }
+.share-btn-native { background: var(--olive-light); color: var(--olive); border: 0.5px solid rgba(107,122,60,0.3); }
+
+/* SETTINGS */
 .settings-hero { background: var(--warm-brown); padding: 20px 20px 32px; margin-bottom: -16px; }
 .settings-hero-title { font-family: 'Playfair Display', serif; font-size: 22px; color: #FDF8F0; margin-bottom: 4px; }
 .settings-hero-sub { font-size: 13px; color: rgba(253,248,240,0.55); }
-.settings-panel { background: var(--card-bg); border-radius: 20px 20px 0 0; padding: 24px 16px; min-height: 400px; }
+.settings-panel { background: var(--card-bg); border-radius: 20px 20px 0 0; padding: 24px 16px; }
 .settings-group { margin-bottom: 28px; }
 .settings-group-title { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; }
 .settings-card { background: var(--cream); border: 0.5px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 10px; }
 .settings-card-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
 .settings-card-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
-.settings-btn { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s; }
-.settings-btn:active { transform: scale(0.98); }
+.settings-btn { width: 100%; border: none; border-radius: 12px; padding: 13px 16px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .settings-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
 .btn-export { background: var(--olive); color: white; }
 .btn-import { background: var(--terra-light); color: var(--terra); border: 0.5px solid var(--terra-mid); }
@@ -304,23 +339,19 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 .empty-icon { font-size: 44px; margin-bottom: 14px; }
 .empty-title { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 8px; color: var(--warm-brown); }
 .empty-sub { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-
-.toast { position: fixed; bottom: calc(var(--nav-h) + 24px); left: 50%; transform: translateX(-50%) translateY(20px); background: var(--warm-brown); color: #FDF8F0; padding: 12px 22px; border-radius: 24px; font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 300; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
+.toast { position: fixed; bottom: calc(var(--nav-h) + 24px); left: 50%; transform: translateX(-50%) translateY(20px); background: var(--warm-brown); color: #FDF8F0; padding: 12px 22px; border-radius: 24px; font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 400; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
-<div id="splash">
-  <div class="splash-icon">🍽️</div>
-  <div class="splash-logo">Le Gri<span>'miam</span></div>
-  <div class="splash-sub">Votre carnet de recettes personnel</div>
-</div>
+<div id="splash"><div class="splash-icon">🍽️</div><div class="splash-logo">Le Gri<span>'miam</span></div><div class="splash-sub">Votre carnet de recettes personnel</div></div>
 
 <!-- TIMER MODAL -->
-<div class="modal-overlay" id="timer-modal" onclick="closeTimerModal(event)">
-  <div class="modal-sheet">
+<div class="modal-overlay" id="timer-modal" onclick="if(event.target===this)closeModal('timer-modal')">
+  <div class="modal-sheet" style="position:relative;">
     <div class="modal-title">Régler le timer</div>
+    <div class="modal-sub">Choisissez une durée</div>
     <div class="duration-grid">
       <div class="dur-btn" onclick="selectDur(5)">5 min</div>
       <div class="dur-btn" onclick="selectDur(10)">10 min</div>
@@ -331,9 +362,40 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
     </div>
     <div class="dur-custom-row">
       <input type="number" id="dur-custom" placeholder="–" min="1" max="999">
-      <span>minutes personnalisées</span>
+      <span>min personnalisées</span>
     </div>
     <button class="modal-confirm" onclick="confirmTimer()">Démarrer le timer</button>
+  </div>
+</div>
+
+<!-- SHOPPING LIST MODAL -->
+<div class="modal-overlay" id="shop-modal" onclick="if(event.target===this)closeModal('shop-modal')">
+  <div class="modal-sheet" style="position:relative;">
+    <div class="modal-title" id="shop-title">Liste de courses</div>
+    <div class="shop-header-row">
+      <div class="modal-sub" style="margin:0;">Ajustez les portions</div>
+      <div class="shop-portions-ctrl">
+        <button class="shop-portions-btn" onclick="shopChangePortion(-1)">−</button>
+        <span class="shop-portions-num" id="shop-portions">4</span>
+        <button class="shop-portions-btn" onclick="shopChangePortion(1)">+</button>
+      </div>
+    </div>
+    <div id="shop-items"></div>
+    <div class="shop-actions">
+      <button class="shop-btn shop-btn-reset" onclick="shopResetChecks()"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>Réinitialiser</button>
+      <button class="shop-btn shop-btn-copy" onclick="shopCopy()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copier</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div class="modal-overlay" id="share-modal" onclick="if(event.target===this)closeModal('share-modal')">
+  <div class="modal-sheet" style="position:relative;">
+    <div class="modal-title" id="share-title">Partager la recette</div>
+    <div class="modal-sub">Copiez ou partagez via vos apps</div>
+    <div class="share-text-box" id="share-text"></div>
+    <button class="share-btn share-btn-copy" onclick="shareCopy()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copier le texte</button>
+    <button class="share-btn share-btn-native" id="share-native-btn" onclick="shareNative()"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Partager via…</button>
   </div>
 </div>
 
@@ -362,7 +424,7 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
       </div>
       <div class="stats-row">
         <div class="stat-card"><div class="stat-num" id="count-recipes">0</div><div class="stat-label">Recettes</div></div>
-        <div class="stat-card"><div class="stat-num" id="count-ingr">0</div><div class="stat-label">Ingrédients uniques</div></div>
+        <div class="stat-card"><div class="stat-num" id="count-favs">0</div><div class="stat-label">Favoris ⭐</div></div>
       </div>
       <div class="section-title">Actions <span>rapides</span></div>
       <div class="quick-actions">
@@ -382,10 +444,12 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
       </div>
       <div class="filter-row">
         <div class="filter-chip on" onclick="setFilter('all',this)">Tout</div>
-        <div class="filter-chip" onclick="setFilter('fast',this)">Rapide &lt; 30 min</div>
+        <div class="filter-chip fav-chip" onclick="setFilter('fav',this)">⭐ Favoris</div>
+        <div class="filter-chip" onclick="setFilter('fast',this)">Rapide &lt;30 min</div>
         <div class="filter-chip" onclick="setFilter('medium',this)">Moyen 30–60 min</div>
-        <div class="filter-chip" onclick="setFilter('long',this)">Long &gt; 60 min</div>
+        <div class="filter-chip" onclick="setFilter('long',this)">Long &gt;60 min</div>
       </div>
+      <div class="cat-row" id="cat-filter-row"></div>
       <div class="list-section">
         <div class="list-count" id="list-count">0 recette</div>
         <div class="recipe-list" id="recipe-list"></div>
@@ -401,30 +465,19 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
       <div class="search-panel">
         <div class="form-label">Recherche libre</div>
         <input type="text" class="search-free" id="search-free" placeholder="Ex : poulet, rapide, léger…">
-
         <div class="form-label">Ingrédients que vous avez</div>
         <div class="tag-input-row" id="ingr-tags">
           <div class="tag-placeholder" onclick="addIngredientTag()">+ Ajouter</div>
         </div>
-
         <div class="time-slider-wrap">
           <div class="form-label">Temps maximum</div>
           <div class="time-display" id="time-disp">30 <span>minutes</span></div>
           <input type="range" class="grimiam" min="5" max="180" step="5" value="30" id="time-range" oninput="updateTime(this)">
-          <div style="display:flex;justify-content:space-between;margin-top:6px;">
-            <span style="font-size:11px;color:var(--text-muted)">5 min</span>
-            <span style="font-size:11px;color:var(--text-muted)">3 h</span>
-          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;"><span style="font-size:11px;color:var(--text-muted)">5 min</span><span style="font-size:11px;color:var(--text-muted)">3 h</span></div>
         </div>
-
         <div class="form-label" style="margin-top:4px;">Résultats</div>
-        <div id="search-results" style="margin-bottom:16px;">
-          <div style="font-size:13px;color:var(--text-muted);font-style:italic;padding:8px 0;">Lancez une recherche pour voir les suggestions…</div>
-        </div>
-        <button class="search-submit" onclick="doSearch()">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          Trouver des recettes
-        </button>
+        <div id="search-results" style="margin-bottom:16px;"><div style="font-size:13px;color:var(--text-muted);font-style:italic;padding:8px 0;">Lancez une recherche pour voir les suggestions…</div></div>
+        <button class="search-submit" onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Trouver des recettes</button>
       </div>
     </div>
 
@@ -451,48 +504,28 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
           </div>
         </div>
         <div class="form-group">
+          <label class="form-label">Catégorie</label>
+          <div class="cat-picker" id="cat-picker"></div>
+        </div>
+        <div class="form-group">
           <label class="form-label">Nom du plat *</label>
           <input type="text" class="form-input" id="f-name" placeholder="Ex : Ratatouille provençale">
         </div>
         <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Temps (min)</label>
-            <input type="number" class="form-input" id="f-time" placeholder="30" min="1">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Personnes</label>
-            <input type="number" class="form-input" id="f-persons" placeholder="4" min="1">
-          </div>
+          <div class="form-group"><label class="form-label">Temps (min)</label><input type="number" class="form-input" id="f-time" placeholder="30" min="1"></div>
+          <div class="form-group"><label class="form-label">Personnes</label><input type="number" class="form-input" id="f-persons" placeholder="4" min="1"></div>
         </div>
-
-        <!-- INGREDIENT TABLE -->
         <div class="form-group">
           <label class="form-label">Ingrédients</label>
-          <table class="ingr-table">
-            <thead>
-              <tr>
-                <th>Ingrédient</th>
-                <th>Quantité</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="ingr-tbody"></tbody>
-          </table>
-          <button class="ingr-add-btn" onclick="addIngrRow()">
-            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            Ajouter un ingrédient
-          </button>
+          <table class="ingr-table"><thead><tr><th>Ingrédient</th><th>Quantité</th><th></th></tr></thead><tbody id="ingr-tbody"></tbody></table>
+          <button class="ingr-add-btn" onclick="addIngrRow()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ajouter un ingrédient</button>
         </div>
-
         <div class="form-group">
-          <label class="form-label">Étapes de préparation (une par ligne)</label>
+          <label class="form-label">Étapes (une par ligne)</label>
           <textarea class="form-textarea" id="f-steps" placeholder="Laver et couper les légumes&#10;Faire revenir l'oignon&#10;Cuire 20 min à feu doux"></textarea>
         </div>
         <input type="hidden" id="f-edit-id">
-        <button class="save-btn" id="save-btn" onclick="saveRecipe()">
-          <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          Enregistrer la recette
-        </button>
+        <button class="save-btn" id="save-btn" onclick="saveRecipe()"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Enregistrer la recette</button>
       </div>
     </div>
 
@@ -500,10 +533,19 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
     <div class="screen" id="screen-detail">
       <div class="detail-topbar">
         <button class="detail-back" onclick="goBack()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Retour</button>
-        <button class="detail-edit-btn" onclick="openEdit()"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Modifier</button>
+        <div class="detail-actions-top">
+          <button class="detail-icon-btn" id="fav-btn" onclick="toggleFavorite()" title="Favori">⭐</button>
+          <button class="detail-icon-btn" onclick="openEdit()" title="Modifier"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        </div>
       </div>
       <div class="detail-hero">
-        <span class="detail-emoji-big" id="detail-emoji">🍝</span>
+        <div class="detail-emoji-wrap">
+          <span class="detail-emoji-big" id="detail-emoji">🍝</span>
+          <div class="detail-badges-col">
+            <span class="cat-tag" id="detail-cat" style="display:none;"></span>
+            <span class="fav-tag" id="detail-fav-tag" style="display:none;">⭐ Favori</span>
+          </div>
+        </div>
         <div class="detail-name" id="detail-name">Nom</div>
         <div class="detail-meta-row" id="detail-meta"></div>
       </div>
@@ -520,9 +562,11 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
         <div class="detail-section-title">Préparation <span style="font-size:12px;font-family:'DM Sans',sans-serif;font-weight:400;color:var(--text-muted);"> — toucher pour cocher</span></div>
         <div id="detail-steps"></div>
       </div>
-      <div class="detail-actions">
-        <button class="btn-cook" onclick="startCooking()"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>Mode cuisine</button>
-        <button class="btn-delete" onclick="deleteRecipe()"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>Supprimer</button>
+      <div class="detail-action-row">
+        <button class="btn-action btn-cook" onclick="startCooking()"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>Cuisiner</button>
+        <button class="btn-action btn-shop" onclick="openShoppingList()"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Courses</button>
+        <button class="btn-action btn-share" onclick="openShare()"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>Partager</button>
+        <button class="btn-action btn-delete" onclick="deleteRecipe()"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button>
       </div>
     </div>
 
@@ -536,28 +580,17 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
         </div>
       </div>
       <div class="cook-recipe-name" id="cook-recipe-name"></div>
-
-      <!-- TIMER -->
       <div class="timer-box">
-        <div class="timer-top">
-          <span class="timer-label">⏱ Timer</span>
-          <div class="timer-set-row">
-            <button class="timer-set-btn" onclick="openTimerModal()">Régler</button>
-          </div>
-        </div>
+        <div class="timer-top"><span class="timer-label">⏱ Timer</span><button class="timer-set-btn" onclick="openModal('timer-modal')">Régler</button></div>
         <div class="timer-display-row">
           <div class="timer-display" id="timer-display">--:--</div>
           <div class="timer-btns">
             <button class="timer-btn timer-btn-reset" onclick="timerReset()"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>Reset</button>
-            <button class="timer-btn timer-btn-play" id="timer-toggle" onclick="timerToggle()" disabled>
-              <svg id="timer-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/></svg>
-              <span id="timer-label">Lancer</span>
-            </button>
+            <button class="timer-btn timer-btn-play" id="timer-toggle" onclick="timerToggle()" disabled><svg id="timer-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/></svg><span id="timer-label">Lancer</span></button>
           </div>
         </div>
         <div class="timer-progress"><div class="timer-progress-fill" id="timer-progress-fill" style="width:100%"></div></div>
       </div>
-
       <div class="cook-step-area">
         <div class="cook-step-num" id="cook-step-num">ÉTAPE 1</div>
         <div class="cook-step-text" id="cook-step-text">Chargement…</div>
@@ -574,57 +607,40 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 
     <!-- SETTINGS -->
     <div class="screen" id="screen-settings">
-      <div class="settings-hero">
-        <div class="settings-hero-title">Paramètres</div>
-        <div class="settings-hero-sub">Gérez vos données et préférences</div>
-      </div>
+      <div class="settings-hero"><div class="settings-hero-title">Paramètres</div><div class="settings-hero-sub">Gérez vos données et préférences</div></div>
       <div class="settings-panel">
         <div class="settings-group">
           <div class="settings-group-title">Mes données</div>
           <div class="settings-stat-row">
             <div class="settings-stat"><div class="settings-stat-num" id="set-count-r">0</div><div class="settings-stat-label">Recettes</div></div>
-            <div class="settings-stat"><div class="settings-stat-num" id="set-count-i">0</div><div class="settings-stat-label">Ingrédients</div></div>
+            <div class="settings-stat"><div class="settings-stat-num" id="set-count-f">0</div><div class="settings-stat-label">Favoris</div></div>
             <div class="settings-stat"><div class="settings-stat-num" id="set-size">0</div><div class="settings-stat-label">Ko stockés</div></div>
           </div>
           <div class="settings-info">Toutes vos recettes sont stockées localement sur cet appareil. Elles ne sont jamais envoyées sur internet.</div>
         </div>
-
         <div class="settings-group">
           <div class="settings-group-title">Sauvegarde</div>
           <div class="settings-card">
             <div class="settings-card-title">Exporter mes recettes</div>
-            <div class="settings-card-sub">Télécharge un fichier <strong>.json</strong> contenant toutes vos recettes. Conservez-le précieusement pour pouvoir les restaurer.</div>
-            <button class="settings-btn btn-export" onclick="exportData()">
-              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Exporter les recettes
-            </button>
+            <div class="settings-card-sub">Télécharge un fichier <strong>.json</strong> avec toutes vos recettes, favoris et catégories.</div>
+            <button class="settings-btn btn-export" onclick="exportData()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exporter les recettes</button>
           </div>
           <div class="settings-card">
             <div class="settings-card-title">Importer des recettes</div>
-            <div class="settings-card-sub">Restaurez vos recettes depuis un fichier de sauvegarde. Les recettes importées seront <strong>ajoutées</strong> à vos recettes existantes.</div>
-            <button class="settings-btn btn-import" onclick="triggerImport()">
-              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              Importer un fichier
-            </button>
+            <div class="settings-card-sub">Restaurez depuis un fichier de sauvegarde. Les recettes importées sont <strong>ajoutées</strong> aux existantes.</div>
+            <button class="settings-btn btn-import" onclick="triggerImport()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Importer un fichier</button>
             <input type="file" id="import-input" accept=".json" style="display:none" onchange="importData(event)">
           </div>
         </div>
-
         <div class="settings-group">
           <div class="settings-group-title">Zone de danger</div>
           <div class="settings-card">
             <div class="settings-card-title">Supprimer toutes les recettes</div>
-            <div class="settings-card-sub">Cette action est irréversible. Pensez à exporter vos données avant.</div>
-            <button class="settings-btn btn-danger" onclick="clearAllData()">
-              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>
-              Tout supprimer
-            </button>
+            <div class="settings-card-sub">Action irréversible. Pensez à exporter avant.</div>
+            <button class="settings-btn btn-danger" onclick="clearAllData()"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>Tout supprimer</button>
           </div>
         </div>
-
-        <div style="text-align:center;padding:16px 0;font-size:12px;color:var(--text-muted);">
-          Le Gri'miam • v4.0
-        </div>
+        <div style="text-align:center;padding:16px 0;font-size:12px;color:var(--text-muted);">Le Gri'miam • v5.0</div>
       </div>
     </div>
 
@@ -640,117 +656,34 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 <div class="toast" id="toast"></div>
 
 <script>
+// ── CONSTANTES ──
+const CATEGORIES = ['🥗 Entrée','🍽️ Plat','🍮 Dessert','🥣 Soupe','🥪 Snack','🍳 Petit-déj','🥤 Boisson','🎂 Pâtisserie'];
+
 // ── DATA ──
 let recipes = JSON.parse(localStorage.getItem('grimiam_recipes') || '[]');
-let currentFilter = 'all', selectedEmoji = '🍝', ingrTags = [];
+let currentFilter = 'all', currentCatFilter = '', selectedEmoji = '🍝', selectedCat = '';
+let ingrTags = [], ingrRows = [];
 let currentDetailId = null, previousScreen = 'home';
 let currentPortions = 4, basePortions = 4;
 let cookSteps = [], cookIdx = 0;
 let deferredInstallPrompt = null;
-
-// ── TIMER STATE ──
-let timerTotal = 0, timerRemaining = 0, timerRunning = false, timerInterval = null;
-let pendingTimerMin = 0;
+let timerTotal = 0, timerRemaining = 0, timerRunning = false, timerInterval = null, pendingTimerMin = 0;
+let shopPortions = 4, shopBasePortions = 4, shopChecked = new Set();
 
 // ── PWA ──
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); deferredInstallPrompt = e;
-  if (!localStorage.getItem('install-dismissed')) document.getElementById('install-banner').classList.add('show');
-});
-window.addEventListener('appinstalled', () => {
-  document.getElementById('install-banner').classList.remove('show');
-  showToast('✅ App installée !');
-});
-function installApp() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; document.getElementById('install-banner').classList.remove('show'); });
-}
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; if (!localStorage.getItem('install-dismissed')) document.getElementById('install-banner').classList.add('show'); });
+window.addEventListener('appinstalled', () => { document.getElementById('install-banner').classList.remove('show'); showToast('✅ App installée !'); });
+function installApp() { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; document.getElementById('install-banner').classList.remove('show'); }); }
 function closeBanner() { document.getElementById('install-banner').classList.remove('show'); localStorage.setItem('install-dismissed','1'); }
-
 window.addEventListener('load', () => setTimeout(() => document.getElementById('splash').classList.add('hide'), 1200));
 
-// ── TIMER MODAL ──
-function openTimerModal() {
-  document.getElementById('timer-modal').classList.add('show');
-  document.getElementById('dur-custom').value = '';
-  document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('sel'));
-  pendingTimerMin = 0;
-}
-function closeTimerModal(e) { if (e.target === document.getElementById('timer-modal')) document.getElementById('timer-modal').classList.remove('show'); }
-function selectDur(min) {
-  pendingTimerMin = min;
-  document.getElementById('dur-custom').value = '';
-  document.querySelectorAll('.dur-btn').forEach(b => b.classList.toggle('sel', b.textContent === min+' min'));
-}
-function confirmTimer() {
-  const custom = parseInt(document.getElementById('dur-custom').value);
-  const min = custom > 0 ? custom : pendingTimerMin;
-  if (!min || min <= 0) { showToast('⚠️ Choisissez une durée'); return; }
-  document.getElementById('timer-modal').classList.remove('show');
-  timerSet(min * 60);
-}
-function timerSet(sec) {
-  timerReset();
-  timerTotal = sec; timerRemaining = sec;
-  renderTimerDisplay();
-  document.getElementById('timer-toggle').disabled = false;
-  document.getElementById('timer-progress-fill').style.width = '100%';
-  document.getElementById('timer-progress-fill').style.background = 'var(--terra-mid)';
-}
-function timerToggle() {
-  if (!timerTotal) return;
-  if (timerRunning) {
-    clearInterval(timerInterval); timerRunning = false;
-    document.getElementById('timer-icon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>';
-    document.getElementById('timer-label').textContent = 'Lancer';
-  } else {
-    if (timerRemaining <= 0) return;
-    timerRunning = true;
-    document.getElementById('timer-icon').innerHTML = '<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>';
-    document.getElementById('timer-label').textContent = 'Pause';
-    timerInterval = setInterval(timerTick, 1000);
-  }
-}
-function timerTick() {
-  timerRemaining--;
-  renderTimerDisplay();
-  const pct = timerTotal > 0 ? (timerRemaining / timerTotal * 100) : 0;
-  const fill = document.getElementById('timer-progress-fill');
-  fill.style.width = pct + '%';
-  if (pct < 20) fill.style.background = '#E74C3C';
-  else if (pct < 40) fill.style.background = '#F5A623';
-  else fill.style.background = 'var(--terra-mid)';
-  if (timerRemaining <= 0) {
-    clearInterval(timerInterval); timerRunning = false;
-    document.getElementById('timer-display').className = 'timer-display finished';
-    document.getElementById('timer-display').textContent = '00:00';
-    document.getElementById('timer-icon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>';
-    document.getElementById('timer-label').textContent = 'Lancer';
-    showToast('⏰ Timer terminé !');
-  }
-}
-function timerReset() {
-  clearInterval(timerInterval); timerRunning = false; timerRemaining = timerTotal;
-  document.getElementById('timer-display').className = 'timer-display';
-  renderTimerDisplay();
-  document.getElementById('timer-icon').innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>';
-  document.getElementById('timer-label').textContent = 'Lancer';
-  document.getElementById('timer-progress-fill').style.width = '100%';
-  document.getElementById('timer-progress-fill').style.background = 'var(--terra-mid)';
-}
-function renderTimerDisplay() {
-  const d = document.getElementById('timer-display');
-  if (!timerTotal) { d.textContent = '--:--'; return; }
-  const m = String(Math.floor(timerRemaining / 60)).padStart(2,'0');
-  const s = String(timerRemaining % 60).padStart(2,'0');
-  d.textContent = m + ':' + s;
-  const pct = timerTotal > 0 ? timerRemaining / timerTotal : 1;
-  d.className = 'timer-display' + (pct < 0.15 ? ' danger' : pct < 0.35 ? ' warning' : '');
-}
+// ── MODALS ──
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// ── TOAST ──
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
 
 // ── NAVIGATION ──
 function goTo(screen) {
@@ -774,57 +707,63 @@ function goTo(screen) {
 function goBack() { goTo(previousScreen || 'home'); }
 function exitCooking() { timerReset(); timerTotal = 0; renderTimerDisplay(); document.getElementById('timer-toggle').disabled = true; goTo('detail'); }
 
-// ── TOAST ──
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+// ── EMOJI & CATEGORY ──
+function pickEmoji(el, emoji) { document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('sel')); el.classList.add('sel'); selectedEmoji = emoji; }
+function pickCat(val) {
+  selectedCat = selectedCat === val ? '' : val;
+  document.querySelectorAll('.cat-opt').forEach(el => el.classList.toggle('sel', el.dataset.cat === selectedCat));
+}
+function buildCatPicker() {
+  document.getElementById('cat-picker').innerHTML = CATEGORIES.map(c => `<div class="cat-opt" data-cat="${c}" onclick="pickCat('${c}')">${c}</div>`).join('');
+}
+function buildCatFilterRow() {
+  const usedCats = [...new Set(recipes.map(r => r.category).filter(Boolean))];
+  const row = document.getElementById('cat-filter-row');
+  if (!usedCats.length) { row.innerHTML = ''; return; }
+  row.innerHTML = `<div class="cat-chip${currentCatFilter===''?' on':''}" onclick="setCatFilter('')">Toutes catégories</div>`
+    + usedCats.map(c => `<div class="cat-chip${currentCatFilter===c?' on':''}" onclick="setCatFilter('${c}')">${c}</div>`).join('');
+}
+function setCatFilter(cat) { currentCatFilter = cat; buildCatFilterRow(); filterList(); }
+
+// ── FAVORITES ──
+function toggleFavorite() {
+  const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
+  r.favorite = !r.favorite;
+  localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
+  updateFavBtn(r);
+  showToast(r.favorite ? '⭐ Ajouté aux favoris !' : 'Retiré des favoris');
+}
+function updateFavBtn(r) {
+  const btn = document.getElementById('fav-btn');
+  const tag = document.getElementById('detail-fav-tag');
+  btn.textContent = r.favorite ? '⭐' : '☆';
+  btn.style.background = r.favorite ? 'var(--gold-light)' : 'var(--terra-light)';
+  btn.style.borderColor = r.favorite ? 'var(--gold)' : 'var(--terra-mid)';
+  tag.style.display = r.favorite ? 'inline-flex' : 'none';
 }
 
-// ── EMOJI ──
-function pickEmoji(el, emoji) {
-  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('sel'));
-  el.classList.add('sel'); selectedEmoji = emoji;
-}
-
-// ── INGREDIENT TABLE (FORM) ──
-let ingrRows = [];
+// ── INGREDIENT TABLE ──
 function addIngrRow(name='', qty='') {
   const id = Date.now() + Math.random();
   ingrRows.push({ id, name, qty });
   renderIngrTable();
 }
-function removeIngrRow(id) {
-  ingrRows = ingrRows.filter(r => r.id !== id);
-  renderIngrTable();
-}
+function removeIngrRow(id) { ingrRows = ingrRows.filter(r => r.id !== id); renderIngrTable(); }
 function renderIngrTable() {
-  const tbody = document.getElementById('ingr-tbody');
-  tbody.innerHTML = ingrRows.map(r => `
-    <tr data-id="${r.id}">
-      <td><input class="ingr-cell" type="text" placeholder="Tomates" value="${r.name}" oninput="updateIngrRow(${r.id},'name',this.value)"></td>
-      <td><input class="ingr-cell" type="text" placeholder="500g" value="${r.qty}" oninput="updateIngrRow(${r.id},'qty',this.value)"></td>
-      <td><button class="ingr-del-btn" onclick="removeIngrRow(${r.id})"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></td>
-    </tr>`).join('');
+  document.getElementById('ingr-tbody').innerHTML = ingrRows.map(r => `
+    <tr><td><input class="ingr-cell" type="text" placeholder="Tomates" value="${r.name}" oninput="updateIngrRow(${r.id},'name',this.value)"></td>
+    <td><input class="ingr-cell" type="text" placeholder="500g" value="${r.qty}" oninput="updateIngrRow(${r.id},'qty',this.value)"></td>
+    <td><button class="ingr-del-btn" onclick="removeIngrRow(${r.id})"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></td></tr>`).join('');
 }
-function updateIngrRow(id, field, val) {
-  const r = ingrRows.find(x => x.id === id);
-  if (r) r[field] = val;
-}
-function getIngredientsFromTable() {
-  return ingrRows.filter(r => r.name.trim()).map(r => r.name.trim() + (r.qty.trim() ? ', ' + r.qty.trim() : ''));
-}
+function updateIngrRow(id, field, val) { const r = ingrRows.find(x => x.id === id); if (r) r[field] = val; }
+function getIngredientsFromTable() { return ingrRows.filter(r => r.name.trim()).map(r => r.name.trim() + (r.qty.trim() ? ', ' + r.qty.trim() : '')); }
 
 // ── ADD / EDIT ──
 function openAdd() {
-  ingrRows = [];
-  document.getElementById('f-edit-id').value = '';
-  document.getElementById('f-name').value = '';
-  document.getElementById('f-time').value = '';
-  document.getElementById('f-persons').value = '';
-  document.getElementById('f-steps').value = '';
-  renderIngrTable();
-  addIngrRow(); // start with 1 empty row
+  ingrRows = []; selectedCat = '';
+  ['f-edit-id','f-name','f-time','f-persons','f-steps'].forEach(id => document.getElementById(id).value = '');
+  renderIngrTable(); addIngrRow();
+  buildCatPicker();
   document.getElementById('add-header').className = 'add-header mode-add';
   document.getElementById('add-title').textContent = 'Nouvelle recette';
   document.getElementById('add-sub').textContent = 'Immortalisez votre création culinaire';
@@ -833,18 +772,18 @@ function openAdd() {
   document.querySelectorAll('.emoji-opt').forEach((e,i) => e.classList.toggle('sel', i===0));
   goTo('add');
 }
-
 function openEdit() {
   const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
-  ingrRows = r.ingredients.map(line => {
-    const p = line.split(','); return { id: Date.now()+Math.random(), name: p[0].trim(), qty: p.slice(1).join(',').trim() };
-  });
+  ingrRows = r.ingredients.map(line => { const p = line.split(','); return { id: Date.now()+Math.random(), name: p[0].trim(), qty: p.slice(1).join(',').trim() }; });
+  selectedCat = r.category || '';
   document.getElementById('f-edit-id').value = r.id;
   document.getElementById('f-name').value = r.name;
   document.getElementById('f-time').value = r.time || '';
   document.getElementById('f-persons').value = r.persons || '';
   document.getElementById('f-steps').value = r.steps.join('\n');
   renderIngrTable();
+  buildCatPicker();
+  document.querySelectorAll('.cat-opt').forEach(el => el.classList.toggle('sel', el.dataset.cat === selectedCat));
   document.getElementById('add-header').className = 'add-header mode-edit';
   document.getElementById('add-title').textContent = 'Modifier la recette';
   document.getElementById('add-sub').textContent = r.name;
@@ -853,7 +792,6 @@ function openEdit() {
   document.querySelectorAll('.emoji-opt').forEach(e => e.classList.toggle('sel', e.textContent === r.emoji));
   goTo('add');
 }
-
 function saveRecipe() {
   const name = document.getElementById('f-name').value.trim();
   const time = parseInt(document.getElementById('f-time').value) || 0;
@@ -864,18 +802,15 @@ function saveRecipe() {
   if (!name) { showToast('⚠️ Donnez un nom au plat'); return; }
   if (editId) {
     const idx = recipes.findIndex(r => r.id == editId);
-    if (idx !== -1) recipes[idx] = { ...recipes[idx], emoji: selectedEmoji, name, time, persons, ingredients, steps };
+    if (idx !== -1) recipes[idx] = { ...recipes[idx], emoji: selectedEmoji, category: selectedCat, name, time, persons, ingredients, steps };
     localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
-    showToast('✅ Recette mise à jour !');
-    openDetail(recipes[idx].id);
+    showToast('✅ Recette mise à jour !'); openDetail(recipes[idx].id);
   } else {
-    recipes.unshift({ id: Date.now(), emoji: selectedEmoji, name, time, persons, ingredients, steps, date: new Date().toLocaleDateString('fr-FR') });
+    recipes.unshift({ id: Date.now(), emoji: selectedEmoji, category: selectedCat, name, time, persons, ingredients, steps, favorite: false, date: new Date().toLocaleDateString('fr-FR') });
     localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
-    showToast('✅ Recette enregistrée !');
-    goTo('home');
+    showToast('✅ Recette enregistrée !'); goTo('home');
   }
 }
-
 function deleteRecipe() {
   if (!currentDetailId || !confirm('Supprimer cette recette définitivement ?')) return;
   recipes = recipes.filter(r => r.id !== currentDetailId);
@@ -884,17 +819,10 @@ function deleteRecipe() {
 }
 
 // ── PORTIONS & SCALING ──
-function changePortion(delta) {
-  currentPortions = Math.max(1, currentPortions + delta);
-  document.getElementById('portions-num').textContent = currentPortions;
-  renderIngredients(recipes.find(x => x.id === currentDetailId));
-}
+function changePortion(delta) { currentPortions = Math.max(1, currentPortions + delta); document.getElementById('portions-num').textContent = currentPortions; renderIngredients(recipes.find(x => x.id === currentDetailId)); }
 function scaleQty(str, base, current) {
   if (!base || base === current) return str;
-  return str.replace(/(\d+([.,]\d+)?)/g, (_, num) => {
-    const s = parseFloat(num.replace(',','.')) * current / base;
-    return Number.isInteger(s) ? s : s.toFixed(1).replace(/\.0$/,'');
-  });
+  return str.replace(/(\d+([.,]\d+)?)/g, (_, num) => { const s = parseFloat(num.replace(',','.')) * current / base; return Number.isInteger(s) ? s : s.toFixed(1).replace(/\.0$/,''); });
 }
 
 // ── DETAIL ──
@@ -904,6 +832,10 @@ function openDetail(id) {
   document.getElementById('detail-emoji').textContent = r.emoji;
   document.getElementById('detail-name').textContent = r.name;
   document.getElementById('portions-num').textContent = currentPortions;
+  const catEl = document.getElementById('detail-cat');
+  if (r.category) { catEl.textContent = r.category; catEl.style.display = 'inline-flex'; }
+  else catEl.style.display = 'none';
+  updateFavBtn(r);
   const meta = document.getElementById('detail-meta');
   meta.innerHTML = '';
   if (r.time) meta.innerHTML += `<div class="detail-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${r.time} min</div>`;
@@ -911,7 +843,6 @@ function openDetail(id) {
   meta.innerHTML += `<div class="detail-badge">${r.ingredients.length} ingr.</div>`;
   renderIngredients(r); renderSteps(r); goTo('detail');
 }
-
 function renderIngredients(r) {
   if (!r) return;
   const el = document.getElementById('detail-ingr');
@@ -920,35 +851,115 @@ function renderIngredients(r) {
     <thead><tr><th>Ingrédient</th><th>Quantité</th></tr></thead>
     <tbody>${r.ingredients.map(line => {
       const p = line.split(','); const name = p[0].trim(); const qty = p.slice(1).join(',').trim();
-      const scaled = qty ? scaleQty(qty, basePortions, currentPortions) : '';
-      return `<tr><td><div class="ingr-dot"></div>${name}</td><td>${scaled}</td></tr>`;
-    }).join('')}</tbody>
-  </table>`;
+      return `<tr><td><div class="ingr-dot"></div>${name}</td><td>${qty?scaleQty(qty,basePortions,currentPortions):''}</td></tr>`;
+    }).join('')}</tbody></table>`;
 }
-
 function renderSteps(r) {
   document.getElementById('detail-steps').innerHTML = r.steps && r.steps.length
     ? r.steps.map((s,i) => `<div class="step-item" onclick="toggleStep(this,${i})"><div class="step-num">${i+1}</div><div class="step-text">${s}</div></div>`).join('')
     : '<p style="font-size:13px;color:var(--text-muted)">Aucune étape.</p>';
 }
-
 function toggleStep(el, i) {
   const num = el.querySelector('.step-num'); const txt = el.querySelector('.step-text');
   const done = txt.classList.toggle('done'); num.classList.toggle('done', done);
   num.innerHTML = done ? `<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;"><polyline points="20 6 9 17 4 12"/></svg>` : String(i+1);
 }
 
+// ── SHOPPING LIST ──
+function openShoppingList() {
+  const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
+  shopBasePortions = r.persons || 4; shopPortions = shopBasePortions; shopChecked = new Set();
+  document.getElementById('shop-title').textContent = '🛒 ' + r.name;
+  document.getElementById('shop-portions').textContent = shopPortions;
+  renderShopItems(r);
+  openModal('shop-modal');
+}
+function shopChangePortion(delta) {
+  const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
+  shopPortions = Math.max(1, shopPortions + delta);
+  document.getElementById('shop-portions').textContent = shopPortions;
+  renderShopItems(r);
+}
+function renderShopItems(r) {
+  document.getElementById('shop-items').innerHTML = r.ingredients.map((line, i) => {
+    const p = line.split(','); const name = p[0].trim(); const qty = p.slice(1).join(',').trim();
+    const scaled = qty ? scaleQty(qty, shopBasePortions, shopPortions) : '';
+    const checked = shopChecked.has(i);
+    return `<div class="shop-item" onclick="toggleShopItem(${i},this)">
+      <div class="shop-check${checked?' checked':''}">${checked?'<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':''}</div>
+      <span class="shop-name${checked?' checked':''}">${name}</span>
+      <span class="shop-qty">${scaled}</span>
+    </div>`;
+  }).join('');
+}
+function toggleShopItem(i, el) {
+  if (shopChecked.has(i)) shopChecked.delete(i); else shopChecked.add(i);
+  const check = el.querySelector('.shop-check'); const name = el.querySelector('.shop-name');
+  const c = shopChecked.has(i);
+  check.className = 'shop-check' + (c?' checked':'');
+  check.innerHTML = c ? '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>' : '';
+  name.className = 'shop-name' + (c?' checked':'');
+}
+function shopResetChecks() {
+  shopChecked = new Set();
+  const r = recipes.find(x => x.id === currentDetailId); if (r) renderShopItems(r);
+}
+function shopCopy() {
+  const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
+  const lines = r.ingredients.map(line => {
+    const p = line.split(','); const name = p[0].trim(); const qty = p.slice(1).join(',').trim();
+    return `• ${name}${qty?' – '+scaleQty(qty,shopBasePortions,shopPortions):''}`;
+  });
+  const text = `🛒 Liste de courses — ${r.name} (${shopPortions} pers.)\n\n${lines.join('\n')}`;
+  navigator.clipboard.writeText(text).then(() => showToast('✅ Copié !')).catch(() => showToast('❌ Impossible de copier'));
+}
+
+// ── SHARE ──
+function buildShareText(r) {
+  let text = `🍽️ ${r.emoji} ${r.name}\n`;
+  if (r.category) text += `📌 ${r.category}\n`;
+  if (r.time) text += `⏱ ${r.time} min`;
+  if (r.persons) text += ` · ${r.persons} personnes`;
+  text += '\n\n';
+  if (r.ingredients.length) {
+    text += `📋 Ingrédients :\n`;
+    r.ingredients.forEach(line => { const p = line.split(','); text += `• ${p[0].trim()}${p[1]?' – '+p.slice(1).join(',').trim():''}\n`; });
+    text += '\n';
+  }
+  if (r.steps && r.steps.length) {
+    text += `👨‍🍳 Préparation :\n`;
+    r.steps.forEach((s,i) => text += `${i+1}. ${s}\n`);
+  }
+  text += '\n— Partagé depuis Le Gri\'miam 🍽️';
+  return text;
+}
+function openShare() {
+  const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
+  const text = buildShareText(r);
+  document.getElementById('share-title').textContent = '📤 ' + r.name;
+  document.getElementById('share-text').textContent = text;
+  const nativeBtn = document.getElementById('share-native-btn');
+  nativeBtn.style.display = navigator.share ? 'flex' : 'none';
+  openModal('share-modal');
+}
+function shareCopy() {
+  const text = document.getElementById('share-text').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('✅ Recette copiée !')).catch(() => showToast('❌ Impossible de copier'));
+}
+function shareNative() {
+  const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
+  navigator.share({ title: r.name, text: buildShareText(r) }).catch(()=>{});
+}
+
 // ── COOKING MODE ──
 function startCooking() {
   const r = recipes.find(x => x.id === currentDetailId);
   if (!r || !r.steps || !r.steps.length) { showToast('Aucune étape à afficher'); return; }
-  cookSteps = r.steps; cookIdx = 0;
-  timerReset(); timerTotal = 0; renderTimerDisplay();
+  cookSteps = r.steps; cookIdx = 0; timerReset(); timerTotal = 0; renderTimerDisplay();
   document.getElementById('timer-toggle').disabled = true;
   document.getElementById('cook-recipe-name').textContent = r.emoji + '  ' + r.name;
   renderCookStep(r); goTo('cook');
 }
-
 function renderCookStep(r) {
   const total = cookSteps.length, pct = ((cookIdx+1)/total*100).toFixed(0);
   document.getElementById('cook-progress').style.width = pct+'%';
@@ -963,31 +974,60 @@ function renderCookStep(r) {
   if (r && r.ingredients.length) {
     document.getElementById('cook-ingr-bar').style.display = 'block';
     document.getElementById('cook-ingr-list').innerHTML = r.ingredients.slice(0,8).map(i => {
-      const p = i.split(','); const qty = p.slice(1).join(',').trim();
-      return `<div class="cook-ingr-chip">${p[0].trim()}${qty?' · '+scaleQty(qty,basePortions,currentPortions):''}</div>`;
+      const p = i.split(','); return `<div class="cook-ingr-chip">${p[0].trim()}${p[1]?' · '+scaleQty(p.slice(1).join(',').trim(),basePortions,currentPortions):''}</div>`;
     }).join('');
   }
 }
-
 function cookNav(dir) {
   const r = recipes.find(x => x.id === currentDetailId);
   if (dir===1 && cookIdx===cookSteps.length-1) { timerReset(); timerTotal=0; renderTimerDisplay(); showToast('🎉 Bon appétit !'); goTo('detail'); return; }
-  cookIdx = Math.max(0, Math.min(cookSteps.length-1, cookIdx+dir));
-  renderCookStep(r);
+  cookIdx = Math.max(0, Math.min(cookSteps.length-1, cookIdx+dir)); renderCookStep(r);
 }
 
-// ── RENDER CARDS ──
+// ── TIMER ──
+function selectDur(min) { pendingTimerMin = min; document.getElementById('dur-custom').value = ''; document.querySelectorAll('.dur-btn').forEach(b => b.classList.toggle('sel', b.textContent===min+' min')); }
+function confirmTimer() {
+  const custom = parseInt(document.getElementById('dur-custom').value);
+  const min = custom > 0 ? custom : pendingTimerMin;
+  if (!min) { showToast('⚠️ Choisissez une durée'); return; }
+  closeModal('timer-modal'); timerSet(min*60);
+}
+function timerSet(sec) { timerReset(); timerTotal = sec; timerRemaining = sec; renderTimerDisplay(); document.getElementById('timer-toggle').disabled = false; document.getElementById('timer-progress-fill').style.width='100%'; document.getElementById('timer-progress-fill').style.background='var(--terra-mid)'; }
+function timerToggle() {
+  if (!timerTotal) return;
+  if (timerRunning) { clearInterval(timerInterval); timerRunning = false; document.getElementById('timer-icon').innerHTML='<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>'; document.getElementById('timer-label').textContent='Lancer'; }
+  else { if (timerRemaining<=0) return; timerRunning=true; document.getElementById('timer-icon').innerHTML='<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>'; document.getElementById('timer-label').textContent='Pause'; timerInterval=setInterval(timerTick,1000); }
+}
+function timerTick() {
+  timerRemaining--;
+  renderTimerDisplay();
+  const pct = timerTotal>0?timerRemaining/timerTotal*100:0;
+  const fill = document.getElementById('timer-progress-fill');
+  fill.style.width=pct+'%'; fill.style.background=pct<20?'#E74C3C':pct<40?'#F5A623':'var(--terra-mid)';
+  if (timerRemaining<=0) { clearInterval(timerInterval); timerRunning=false; document.getElementById('timer-display').className='timer-display finished'; document.getElementById('timer-display').textContent='00:00'; document.getElementById('timer-icon').innerHTML='<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>'; document.getElementById('timer-label').textContent='Lancer'; showToast('⏰ Timer terminé !'); }
+}
+function timerReset() { clearInterval(timerInterval); timerRunning=false; timerRemaining=timerTotal; document.getElementById('timer-display').className='timer-display'; renderTimerDisplay(); document.getElementById('timer-icon').innerHTML='<polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/>'; document.getElementById('timer-label').textContent='Lancer'; document.getElementById('timer-progress-fill').style.width='100%'; document.getElementById('timer-progress-fill').style.background='var(--terra-mid)'; }
+function renderTimerDisplay() {
+  const d=document.getElementById('timer-display');
+  if (!timerTotal){d.textContent='--:--';return;}
+  d.textContent=String(Math.floor(timerRemaining/60)).padStart(2,'0')+':'+String(timerRemaining%60).padStart(2,'0');
+  const pct=timerTotal>0?timerRemaining/timerTotal:1;
+  d.className='timer-display'+(pct<0.15?' danger':pct<0.35?' warning':'');
+}
+
+// ── CARDS ──
 function renderRecipeCard(r, score=null) {
-  const scoreHtml = score !== null ? `<span class="recipe-score">${score}% compatible</span>` : '';
+  const favBadge = r.favorite ? '<div class="recipe-fav-badge">⭐</div>' : '';
+  const catBadge = r.category ? `<span class="recipe-cat-badge">${r.category}</span>` : '';
+  const scoreBadge = score!==null ? `<span class="recipe-score">${score}% compatible</span>` : '';
   return `<div class="recipe-card" onclick="openDetail(${r.id})">
-    <div class="recipe-emoji">${r.emoji}</div>
+    <div class="recipe-emoji">${r.emoji}${favBadge}</div>
     <div class="recipe-info">
       <div class="recipe-name">${r.name}</div>
       <div class="recipe-meta">
         <span class="recipe-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${r.time?r.time+' min':'?'}</span>
         ${r.persons?`<span class="recipe-tag"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${r.persons} pers.</span>`:''}
-        <span class="recipe-tag">${r.ingredients.length} ingr.</span>
-        ${scoreHtml}
+        ${catBadge}${scoreBadge}
       </div>
     </div>
     <div class="recipe-chevron"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
@@ -995,28 +1035,27 @@ function renderRecipeCard(r, score=null) {
 }
 
 function renderHome() {
-  const recent = recipes.slice(0,5);
-  document.getElementById('recent-list').innerHTML = recent.length
-    ? recent.map(r => renderRecipeCard(r)).join('')
+  document.getElementById('recent-list').innerHTML = recipes.slice(0,5).length
+    ? recipes.slice(0,5).map(r=>renderRecipeCard(r)).join('')
     : `<div class="empty"><div class="empty-icon">🍳</div><div class="empty-title">Aucune recette encore</div><div class="empty-sub">Commencez par ajouter votre première recette !</div></div>`;
   document.getElementById('count-recipes').textContent = recipes.length;
-  document.getElementById('count-ingr').textContent = new Set(recipes.flatMap(r => r.ingredients.map(i => i.split(',')[0].trim()))).size;
+  document.getElementById('count-favs').textContent = recipes.filter(r=>r.favorite).length;
 }
 
-function renderList() { filterList(); }
+function renderList() { buildCatFilterRow(); filterList(); }
 
 function setFilter(f, el) {
   currentFilter = f;
   document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('on'));
   el.classList.add('on'); filterList();
 }
-
 function filterList() {
   const q = (document.getElementById('list-search').value||'').toLowerCase();
   const filtered = recipes.filter(r => {
-    const mQ = !q || r.name.toLowerCase().includes(q) || r.ingredients.some(i=>i.toLowerCase().includes(q));
-    const mF = currentFilter==='all'||(currentFilter==='fast'&&r.time>0&&r.time<30)||(currentFilter==='medium'&&r.time>=30&&r.time<=60)||(currentFilter==='long'&&r.time>60);
-    return mQ && mF;
+    const mQ = !q||r.name.toLowerCase().includes(q)||r.ingredients.some(i=>i.toLowerCase().includes(q));
+    const mF = currentFilter==='all'||(currentFilter==='fav'&&r.favorite)||(currentFilter==='fast'&&r.time>0&&r.time<30)||(currentFilter==='medium'&&r.time>=30&&r.time<=60)||(currentFilter==='long'&&r.time>60);
+    const mC = !currentCatFilter || r.category===currentCatFilter;
+    return mQ && mF && mC;
   });
   document.getElementById('list-count').textContent = filtered.length+' recette'+(filtered.length>1?'s':'');
   document.getElementById('recipe-list').innerHTML = filtered.length
@@ -1026,119 +1065,63 @@ function filterList() {
 
 // ── SMART SEARCH ──
 function scoreRecipe(r, freeText, tags, maxTime) {
-  let score = 0, total = 0;
-  // Temps
-  total += 30;
-  if (!r.time || r.time <= maxTime) score += 30;
-  else return -1; // filtre strict sur le temps
-  // Ingrédients
-  if (tags.length > 0) {
-    total += 40;
-    const matched = tags.filter(tag => r.name.toLowerCase().includes(tag.toLowerCase()) || r.ingredients.some(i=>i.toLowerCase().includes(tag.toLowerCase())));
-    score += Math.round(matched.length / tags.length * 40);
-  }
-  // Texte libre
-  if (freeText) {
-    total += 30;
-    const words = freeText.toLowerCase().split(/\s+/).filter(Boolean);
-    const matched = words.filter(w =>
-      r.name.toLowerCase().includes(w) ||
-      r.ingredients.some(i=>i.toLowerCase().includes(w)) ||
-      (r.steps && r.steps.some(s=>s.toLowerCase().includes(w)))
-    );
-    score += Math.round(matched.length / words.length * 30);
-  }
-  const pct = total > 0 ? Math.round(score / total * 100) : 100;
-  return pct;
+  let score=0, total=0;
+  total+=30; if(!r.time||r.time<=maxTime) score+=30; else return -1;
+  if(tags.length>0){total+=40;const m=tags.filter(t=>r.name.toLowerCase().includes(t.toLowerCase())||r.ingredients.some(i=>i.toLowerCase().includes(t.toLowerCase())));score+=Math.round(m.length/tags.length*40);}
+  if(freeText){total+=30;const words=freeText.toLowerCase().split(/\s+/).filter(Boolean);const m=words.filter(w=>r.name.toLowerCase().includes(w)||r.ingredients.some(i=>i.toLowerCase().includes(w))||(r.steps&&r.steps.some(s=>s.toLowerCase().includes(w))));score+=Math.round(m.length/words.length*30);}
+  return total>0?Math.round(score/total*100):100;
 }
-
 function updateTime(el) {
-  const v = parseInt(el.value), h = Math.floor(v/60), m = v%60;
-  document.getElementById('time-disp').innerHTML = v>=60?`${h}h${m?m:''} <span>${m?'min':''}</span>`:`${v} <span>minutes</span>`;
-  el.style.background = `linear-gradient(to right, var(--olive) ${((v-5)/175*100).toFixed(1)}%, rgba(92,58,30,0.15) ${((v-5)/175*100).toFixed(1)}%)`;
+  const v=parseInt(el.value),h=Math.floor(v/60),m=v%60;
+  document.getElementById('time-disp').innerHTML=v>=60?`${h}h${m?m:''} <span>${m?'min':''}</span>`:`${v} <span>minutes</span>`;
+  el.style.background=`linear-gradient(to right, var(--olive) ${((v-5)/175*100).toFixed(1)}%, rgba(92,58,30,0.15) ${((v-5)/175*100).toFixed(1)}%)`;
 }
-
-function addIngredientTag() {
-  const val = prompt('Ajouter un ingrédient :'); if (!val||!val.trim()) return;
-  ingrTags.push(val.trim()); renderIngrTags();
-}
-function removeTag(i) { ingrTags.splice(i,1); renderIngrTags(); }
-function renderIngrTags() {
-  document.getElementById('ingr-tags').innerHTML =
-    ingrTags.map((t,i)=>`<div class="tag">${t}<svg onclick="removeTag(${i})" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>`).join('')
-    +`<div class="tag-placeholder" onclick="addIngredientTag()">+ Ajouter</div>`;
-}
-
-function doSearch() {
-  const maxTime = parseInt(document.getElementById('time-range').value);
-  const freeText = document.getElementById('search-free').value.trim();
-  const scored = recipes
-    .map(r => ({ r, score: scoreRecipe(r, freeText, ingrTags, maxTime) }))
-    .filter(x => x.score >= 0)
-    .sort((a,b) => b.score - a.score);
-
-  const el = document.getElementById('search-results');
-  if (!scored.length) {
-    el.innerHTML = `<div style="font-size:13px;color:var(--text-muted);font-style:italic;padding:8px 0;">Aucun plat trouvé avec ces critères.</div>`;
-    return;
-  }
-  const hasScore = ingrTags.length > 0 || freeText;
-  el.innerHTML = `<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">${scored.length} plat${scored.length>1?'s':''} trouvé${scored.length>1?'s':''} · trié${scored.length>1?'s':''} par pertinence</div>`
-    + scored.map(({r, score}) => renderRecipeCard(r, hasScore ? score : null)).join('');
+function addIngredientTag(){const v=prompt('Ajouter un ingrédient :');if(!v||!v.trim())return;ingrTags.push(v.trim());renderIngrTags();}
+function removeTag(i){ingrTags.splice(i,1);renderIngrTags();}
+function renderIngrTags(){document.getElementById('ingr-tags').innerHTML=ingrTags.map((t,i)=>`<div class="tag">${t}<svg onclick="removeTag(${i})" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>`).join('')+`<div class="tag-placeholder" onclick="addIngredientTag()">+ Ajouter</div>`;}
+function doSearch(){
+  const maxTime=parseInt(document.getElementById('time-range').value);
+  const freeText=document.getElementById('search-free').value.trim();
+  const scored=recipes.map(r=>({r,score:scoreRecipe(r,freeText,ingrTags,maxTime)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score);
+  const hasScore=ingrTags.length>0||freeText;
+  document.getElementById('search-results').innerHTML=scored.length
+    ?`<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">${scored.length} plat${scored.length>1?'s':''} trouvé${scored.length>1?'s':''} · trié${scored.length>1?'s':''} par pertinence</div>`+scored.map(({r,score})=>renderRecipeCard(r,hasScore?score:null)).join('')
+    :`<div style="font-size:13px;color:var(--text-muted);font-style:italic;padding:8px 0;">Aucun plat trouvé avec ces critères.</div>`;
 }
 
 // ── SETTINGS ──
-function renderSettings() {
-  const raw = JSON.stringify(recipes);
-  document.getElementById('set-count-r').textContent = recipes.length;
-  document.getElementById('set-count-i').textContent = new Set(recipes.flatMap(r=>r.ingredients.map(i=>i.split(',')[0].trim()))).size;
-  document.getElementById('set-size').textContent = Math.round(new Blob([raw]).size / 1024 * 10) / 10;
+function renderSettings(){
+  document.getElementById('set-count-r').textContent=recipes.length;
+  document.getElementById('set-count-f').textContent=recipes.filter(r=>r.favorite).length;
+  document.getElementById('set-size').textContent=Math.round(new Blob([JSON.stringify(recipes)]).size/1024*10)/10;
 }
-
-function exportData() {
-  if (!recipes.length) { showToast('Aucune recette à exporter'); return; }
-  const data = { version: '4.0', date: new Date().toISOString(), recipes };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `grimiam-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+function exportData(){
+  if(!recipes.length){showToast('Aucune recette à exporter');return;}
+  const blob=new Blob([JSON.stringify({version:'5.0',date:new Date().toISOString(),recipes},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`grimiam-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);
   showToast('✅ Sauvegarde téléchargée !');
 }
-
-function triggerImport() { document.getElementById('import-input').click(); }
-
-function importData(event) {
-  const file = event.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      let imported = [];
-      if (Array.isArray(parsed)) imported = parsed;
-      else if (parsed.recipes && Array.isArray(parsed.recipes)) imported = parsed.recipes;
-      else { showToast('❌ Fichier non reconnu'); return; }
-      const existingIds = new Set(recipes.map(r => r.id));
-      const newOnes = imported.filter(r => r.name && !existingIds.has(r.id));
-      recipes = [...newOnes, ...recipes];
-      localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
-      renderSettings();
-      showToast(`✅ ${newOnes.length} recette(s) importée(s) !`);
-    } catch { showToast('❌ Fichier invalide'); }
+function triggerImport(){document.getElementById('import-input').click();}
+function importData(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const parsed=JSON.parse(e.target.result);
+      let imported=Array.isArray(parsed)?parsed:(parsed.recipes||[]);
+      const ids=new Set(recipes.map(r=>r.id));
+      const newOnes=imported.filter(r=>r.name&&!ids.has(r.id));
+      recipes=[...newOnes,...recipes];
+      localStorage.setItem('grimiam_recipes',JSON.stringify(recipes));
+      renderSettings();showToast(`✅ ${newOnes.length} recette(s) importée(s) !`);
+    }catch{showToast('❌ Fichier invalide');}
   };
-  reader.readAsText(file);
-  event.target.value = '';
+  reader.readAsText(file);event.target.value='';
 }
-
-function clearAllData() {
-  if (!confirm('Supprimer TOUTES les recettes ? Cette action est irréversible.')) return;
-  if (!confirm('Dernière confirmation : vraiment tout supprimer ?')) return;
-  recipes = [];
-  localStorage.removeItem('grimiam_recipes');
-  renderSettings();
-  showToast('🗑️ Toutes les recettes supprimées');
+function clearAllData(){
+  if(!confirm('Supprimer TOUTES les recettes ?'))return;
+  if(!confirm('Dernière confirmation : vraiment tout supprimer ?'))return;
+  recipes=[];localStorage.removeItem('grimiam_recipes');renderSettings();showToast('🗑️ Toutes les recettes supprimées');
 }
 
 renderHome();
