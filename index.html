@@ -10,6 +10,7 @@
 <meta name="description" content="Votre carnet de recettes personnel">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./favicon.png">
 <title>Le Gri'miam</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -345,7 +346,7 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 </head>
 <body>
 
-<div id="splash"><div class="splash-icon">🍽️</div><div class="splash-logo">Le Gri<span>'miam</span></div><div class="splash-sub">Votre carnet de recettes personnel</div></div>
+<div id="splash"><img src="./icon-512.png" style="width:140px;height:140px;border-radius:28px;box-shadow:0 8px 32px rgba(0,0,0,0.3);margin-bottom:4px;"><div class="splash-sub" style="margin-top:8px;">Votre carnet de recettes personnel</div></div>
 
 <!-- TIMER MODAL -->
 <div class="modal-overlay" id="timer-modal" onclick="if(event.target===this)closeModal('timer-modal')">
@@ -407,7 +408,8 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
   </div>
 
   <div class="header" id="main-header">
-    <div class="logo">Le Gri<span>'miam</span></div>
+    <img src="./icon-192.png" style="height:36px;width:36px;border-radius:8px;object-fit:cover;" alt="Le Gri'miam">
+    <div class="logo" style="flex:1;text-align:center;">Le Gri<span>'miam</span></div>
     <button class="header-action" onclick="goTo('settings')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
@@ -489,23 +491,12 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
       </div>
       <div class="form-panel">
         <div class="form-group">
-          <label class="form-label">Icône du plat</label>
-          <div class="emoji-pick" id="emoji-pick">
-            <div class="emoji-opt sel" onclick="pickEmoji(this,'🍝')">🍝</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🥗')">🥗</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🍲')">🍲</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🥩')">🥩</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🍜')">🍜</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🥘')">🥘</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🍱')">🍱</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🧁')">🧁</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🥧')">🥧</div>
-            <div class="emoji-opt" onclick="pickEmoji(this,'🫕')">🫕</div>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Catégorie</label>
+          <label class="form-label">Catégorie <span style="color:var(--text-muted);font-size:11px;">(détermine l'icône du plat)</span></label>
           <div class="cat-picker" id="cat-picker"></div>
+          <div id="emoji-preview" style="margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted);">
+            <span style="font-size:36px;" id="emoji-preview-icon">🍽️</span>
+            <span id="emoji-preview-label">Choisissez une catégorie pour voir l'icône</span>
+          </div>
         </div>
         <div class="form-group">
           <label class="form-label">Nom du plat *</label>
@@ -658,6 +649,12 @@ input[type=range].grimiam::-webkit-slider-thumb { -webkit-appearance: none; widt
 <script>
 // ── CONSTANTES ──
 const CATEGORIES = ['🥗 Entrée','🍽️ Plat','🍮 Dessert','🥣 Soupe','🥪 Snack','🍳 Petit-déj','🥤 Boisson','🎂 Pâtisserie'];
+// Emoji par défaut selon catégorie (premier caractère = emoji)
+function catEmoji(category) {
+  if (!category) return '🍽️';
+  const match = category.match(/^\S+/);
+  return match ? match[0] : '🍽️';
+}
 
 // ── DATA ──
 let recipes = JSON.parse(localStorage.getItem('grimiam_recipes') || '[]');
@@ -712,6 +709,18 @@ function pickEmoji(el, emoji) { document.querySelectorAll('.emoji-opt').forEach(
 function pickCat(val) {
   selectedCat = selectedCat === val ? '' : val;
   document.querySelectorAll('.cat-opt').forEach(el => el.classList.toggle('sel', el.dataset.cat === selectedCat));
+  // Mettre à jour la prévisualisation de l'emoji
+  const icon = document.getElementById('emoji-preview-icon');
+  const label = document.getElementById('emoji-preview-label');
+  if (selectedCat) {
+    icon.textContent = catEmoji(selectedCat);
+    label.textContent = 'Icône du plat';
+    selectedEmoji = catEmoji(selectedCat);
+  } else {
+    icon.textContent = '🍽️';
+    label.textContent = 'Choisissez une catégorie pour voir l\'icône';
+    selectedEmoji = '🍽️';
+  }
 }
 function buildCatPicker() {
   document.getElementById('cat-picker').innerHTML = CATEGORIES.map(c => `<div class="cat-opt" data-cat="${c}" onclick="pickCat('${c}')">${c}</div>`).join('');
@@ -760,22 +769,23 @@ function getIngredientsFromTable() { return ingrRows.filter(r => r.name.trim()).
 
 // ── ADD / EDIT ──
 function openAdd() {
-  ingrRows = []; selectedCat = '';
+  ingrRows = []; selectedCat = ''; selectedEmoji = '🍽️';
   ['f-edit-id','f-name','f-time','f-persons','f-steps'].forEach(id => document.getElementById(id).value = '');
   renderIngrTable(); addIngrRow();
   buildCatPicker();
+  document.getElementById('emoji-preview-icon').textContent = '🍽️';
+  document.getElementById('emoji-preview-label').textContent = 'Choisissez une catégorie pour voir l\'icône';
   document.getElementById('add-header').className = 'add-header mode-add';
   document.getElementById('add-title').textContent = 'Nouvelle recette';
   document.getElementById('add-sub').textContent = 'Immortalisez votre création culinaire';
   document.getElementById('save-btn').innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Enregistrer la recette`;
-  selectedEmoji = '🍝';
-  document.querySelectorAll('.emoji-opt').forEach((e,i) => e.classList.toggle('sel', i===0));
   goTo('add');
 }
 function openEdit() {
   const r = recipes.find(x => x.id === currentDetailId); if (!r) return;
   ingrRows = r.ingredients.map(line => { const p = line.split(','); return { id: Date.now()+Math.random(), name: p[0].trim(), qty: p.slice(1).join(',').trim() }; });
   selectedCat = r.category || '';
+  selectedEmoji = catEmoji(selectedCat);
   document.getElementById('f-edit-id').value = r.id;
   document.getElementById('f-name').value = r.name;
   document.getElementById('f-time').value = r.time || '';
@@ -784,12 +794,13 @@ function openEdit() {
   renderIngrTable();
   buildCatPicker();
   document.querySelectorAll('.cat-opt').forEach(el => el.classList.toggle('sel', el.dataset.cat === selectedCat));
+  // Mise à jour prévisualisation
+  document.getElementById('emoji-preview-icon').textContent = selectedEmoji;
+  document.getElementById('emoji-preview-label').textContent = selectedCat ? 'Icône du plat' : 'Choisissez une catégorie pour voir l\'icône';
   document.getElementById('add-header').className = 'add-header mode-edit';
   document.getElementById('add-title').textContent = 'Modifier la recette';
   document.getElementById('add-sub').textContent = r.name;
   document.getElementById('save-btn').innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Mettre à jour`;
-  selectedEmoji = r.emoji;
-  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.toggle('sel', e.textContent === r.emoji));
   goTo('add');
 }
 function saveRecipe() {
@@ -799,14 +810,15 @@ function saveRecipe() {
   const ingredients = getIngredientsFromTable();
   const steps = document.getElementById('f-steps').value.trim().split('\n').map(l=>l.trim()).filter(Boolean);
   const editId = document.getElementById('f-edit-id').value;
+  const emoji = catEmoji(selectedCat); // toujours dérivé de la catégorie
   if (!name) { showToast('⚠️ Donnez un nom au plat'); return; }
   if (editId) {
     const idx = recipes.findIndex(r => r.id == editId);
-    if (idx !== -1) recipes[idx] = { ...recipes[idx], emoji: selectedEmoji, category: selectedCat, name, time, persons, ingredients, steps };
+    if (idx !== -1) recipes[idx] = { ...recipes[idx], emoji, category: selectedCat, name, time, persons, ingredients, steps };
     localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
     showToast('✅ Recette mise à jour !'); openDetail(recipes[idx].id);
   } else {
-    recipes.unshift({ id: Date.now(), emoji: selectedEmoji, category: selectedCat, name, time, persons, ingredients, steps, favorite: false, date: new Date().toLocaleDateString('fr-FR') });
+    recipes.unshift({ id: Date.now(), emoji, category: selectedCat, name, time, persons, ingredients, steps, favorite: false, date: new Date().toLocaleDateString('fr-FR') });
     localStorage.setItem('grimiam_recipes', JSON.stringify(recipes));
     showToast('✅ Recette enregistrée !'); goTo('home');
   }
